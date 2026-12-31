@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Unresolved Requests</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="unresolved.css">
+</head>
+<body>
+  <header class="un-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Unresolved Queue</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="requests.html" class="btn btn-ghost">All Requests</a>
+        <a href="admin.html" class="btn btn-ghost">Admin Console</a>
+        <a href="request.html" class="btn btn-primary">+ New Request</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Action Needed &bull; Not Yet Resolved</span>
+        <h1>Open &amp; Unresolved Requests</h1>
+        <p>Every community issue currently awaiting action or actively being worked on — isolated in one focused queue until verified resolved.</p>
+        <div class="clearance-bar">
+          <div class="cb-label">
+            <span>Resolution Progress</span>
+            <strong id="resolutionPct">0% resolved</strong>
+          </div>
+          <div class="cb-track"><span id="resolutionFill" style="width:0%"></span></div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat stat-amber">
+          <strong id="kpiOpen">0</strong>
+          <span>Total Unresolved</span>
+        </div>
+        <div class="h-stat">
+          <strong id="kpiPending">0</strong>
+          <span>Pending</span>
+        </div>
+        <div class="h-stat">
+          <strong id="kpiProgress">0</strong>
+          <span>In Progress</span>
+        </div>
+        <div class="h-stat stat-red">
+          <strong id="kpiHigh">0</strong>
+          <span>High Priority</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="card controls">
+      <div class="search-row">
+        <label class="search-wrap" aria-label="Search unresolved requests">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="unSearch" placeholder="Search unresolved ID, title, block, category, team..." autocomplete="off">
+        </label>
+        <select id="unSort" aria-label="Sort unresolved requests">
+          <option value="priority">Highest Priority</option>
+          <option value="oldest">Oldest First</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+      <div class="chip-row" id="unFilters">
+        <button type="button" class="chip active" data-filter="all">All Unresolved</button>
+        <button type="button" class="chip" data-filter="Pending">Pending Only</button>
+        <button type="button" class="chip" data-filter="In Progress">In Progress</button>
+        <button type="button" class="chip" data-filter="High">High Priority</button>
+        <button type="button" class="chip" data-filter="unassigned">Unassigned</button>
+      </div>
+    </section>
+
+    <!-- Unresolved Requests List -->
+    <section class="un-list" id="unList" aria-live="polite"></section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="unresolved.js"></script>
+</body>
+</html>

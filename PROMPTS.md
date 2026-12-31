@@ -121,3 +121,10 @@
 ### Outputs
 - `resident-notifications.html`, `resident-notifications.css`, `resident-notifications.js` — Resident-focused notification inbox grouping **Request Updates**, **New Responses**, and **Announcements** with live KPI counters, filter tabs, search, read/unread toggles, **Mark All Read**, **+ Preview Alert** simulator, latest announcement spotlight, and persistent preference toggles in `localStorage`.
 - `index.html`, `notifications.html` — Added **Resident Inbox** links in the dashboard sidebar and Admin Notification Center header.
+
+## Prompt 18 — Unresolved Requests Section
+> promp 18-create a separate section displaying requests that are not yet resolved .
+
+### Outputs
+- `unresolved.html`, `unresolved.css`, `unresolved.js` — Dedicated **Unresolved Requests** queue displaying all open (`Pending` & `In Progress`) non-merged requests with live resolution progress bar, aging indicators (`Xh`/`Xd open`), priority/status/unassigned filters, sorting, one-click `Start Work` / `Mark Resolved` / `Remind Admin` actions, and tracker links.
+- `index.html`, `requests.html` — Added **Unresolved Queue** sidebar link and **Unresolved** header shortcut.
