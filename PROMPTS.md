@@ -114,3 +114,10 @@
 - `duplicates.html`, `duplicates.css`, `duplicates.js` — Smart Duplicate Detection engine using token similarity + category matching with adjustable sensitivity slider, pre-seeded similar complaints (`BZ-118`, `BZ-119`), matched keyword tags, **Group & Merge** (combining supporters, comments, and photos into the primary ticket + logging timeline history), **Not Duplicates** dismiss controls, and merged archive.
 - `request.html`, `request.css`, `request.js` — Real-time duplicate warning directly beneath the Issue Title field to prevent duplicates before submission with links to support the existing request.
 - `index.html` — Added **Duplicate Check** sidebar link pointing to `duplicates.html`.
+
+## Prompt 17 — Resident Notifications (Updates, Responses & Announcements)
+> prompt 17-resident notification -create notification for request updates ,new responses and announcement.
+
+### Outputs
+- `resident-notifications.html`, `resident-notifications.css`, `resident-notifications.js` — Resident-focused notification inbox grouping **Request Updates**, **New Responses**, and **Announcements** with live KPI counters, filter tabs, search, read/unread toggles, **Mark All Read**, **+ Preview Alert** simulator, latest announcement spotlight, and persistent preference toggles in `localStorage`.
+- `index.html`, `notifications.html` — Added **Resident Inbox** links in the dashboard sidebar and Admin Notification Center header.

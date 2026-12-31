@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Resident Notifications</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="resident-notifications.css">
+</head>
+<body>
+  <header class="rn-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Resident Inbox</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="notifications.html" class="btn btn-ghost">Admin Alerts</a>
+        <a href="messages.html" class="btn btn-ghost">Messages</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Resident</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Stay Informed &bull; Real-Time Updates</span>
+        <h1>Resident Notifications</h1>
+        <p>Instant alerts whenever your requests move forward, administrators post a new response, or a neighborhood announcement is published.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-light btn-sm" id="markAllReadBtn">Mark All Read</button>
+        <button type="button" class="btn btn-teal btn-sm" id="testAlertBtn">+ Preview Alert</button>
+      </div>
+    </section>
+
+    <!-- Summary Strip -->
+    <section class="summary-row" aria-label="Resident notification counts">
+      <article class="sum-card c-unread">
+        <small>Unread</small>
+        <strong id="kpiUnread">0</strong>
+        <span>Need your attention</span>
+      </article>
+      <article class="sum-card c-update">
+        <small>Request Updates</small>
+        <strong id="kpiUpdates">0</strong>
+        <span>Status &amp; progress changes</span>
+      </article>
+      <article class="sum-card c-response">
+        <small>New Responses</small>
+        <strong id="kpiResponses">0</strong>
+        <span>Admin replies &amp; team notes</span>
+      </article>
+      <article class="sum-card c-ann">
+        <small>Announcements</small>
+        <strong id="kpiAnn">0</strong>
+        <span>Community broadcasts</span>
+      </article>
+    </section>
+
+    <div class="layout-grid">
+      <!-- Inbox Stream -->
+      <section class="card">
+        <div class="toolbar">
+          <div class="tabs" id="rnTabs" role="tablist">
+            <button type="button" class="tab active" data-tab="all">All</button>
+            <button type="button" class="tab" data-tab="update">Request Updates</button>
+            <button type="button" class="tab" data-tab="response">New Responses</button>
+            <button type="button" class="tab" data-tab="announcement">Announcements</button>
+            <button type="button" class="tab" data-tab="unread">Unread</button>
+          </div>
+          <input type="search" id="rnSearch" class="search-input" placeholder="Search alerts..." autocomplete="off">
+        </div>
+        <div class="feed" id="rnFeed" aria-live="polite"></div>
+      </section>
+
+      <!-- Preferences Sidebar -->
+      <aside class="side-col">
+        <div class="card">
+          <h2 class="side-title">Notification Preferences</h2>
+          <p class="side-desc">Choose which resident updates appear in your inbox and browser popups.</p>
+
+          <label class="pref-row">
+            <span>
+              <strong>Request Status Updates</strong>
+              <small>Pending, In Progress &amp; Completed</small>
+            </span>
+            <input type="checkbox" id="prefUpdates" checked>
+          </label>
+          <label class="pref-row">
+            <span>
+              <strong>New Admin &amp; Team Responses</strong>
+              <small>Replies, reviews &amp; assignments</small>
+            </span>
+            <input type="checkbox" id="prefResponses" checked>
+          </label>
+          <label class="pref-row">
+            <span>
+              <strong>Community Announcements</strong>
+              <small>Events, maintenance &amp; block notices</small>
+            </span>
+            <input type="checkbox" id="prefAnnouncements" checked>
+          </label>
+          <button type="button" class="btn btn-primary full-btn" id="savePrefsBtn">Save Preferences</button>
+        </div>
+
+        <div class="card">
+          <h2 class="side-title">Latest Announcement</h2>
+          <div id="latestAnnBox" class="latest-ann"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="resident-notifications.js"></script>
+</body>
+</html>
