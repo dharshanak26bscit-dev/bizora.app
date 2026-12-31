@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Issue Categories</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <header class="cat-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Issue Categories</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="requests.html" class="btn btn-ghost">Requests</a>
+        <a href="board.html" class="btn btn-ghost">Board</a>
+        <a href="request.html" class="btn btn-primary">+ Report Issue</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Greenview Heights &bull; Civic &amp; Neighborhood Infrastructure</span>
+        <h1>Explore Issue Categories</h1>
+        <p>Browse requests grouped across core neighborhood mobility and civic categories — <strong>Road Access</strong>, <strong>Pedestrian Paths</strong>, <strong>Public Facilities</strong>, and <strong>Transportation</strong> — or jump straight into submitting a new issue.</p>
+      </div>
+      <div class="hero-total">
+        <strong id="heroTotalIssues">0</strong>
+        <span>Categorized Requests</span>
+      </div>
+    </section>
+
+    <!-- Primary 4 Feature Categories -->
+    <section aria-labelledby="primaryCatsHeading">
+      <div class="section-head">
+        <h2 id="primaryCatsHeading">Core Civic &amp; Mobility Categories</h2>
+        <p>Click any category to filter matching neighborhood requests below or start a pre-filled report.</p>
+      </div>
+      <div class="primary-grid" id="primaryGrid"></div>
+    </section>
+
+    <!-- All Other Neighborhood Categories -->
+    <section aria-labelledby="moreCatsHeading">
+      <div class="section-head">
+        <h2 id="moreCatsHeading">Additional Community Categories</h2>
+      </div>
+      <div class="more-chips" id="moreChips"></div>
+    </section>
+
+    <!-- Filtered Requests Preview -->
+    <section class="card" aria-labelledby="catRequestsHeading">
+      <div class="list-head">
+        <div>
+          <h2 id="catRequestsHeading">Requests in <span id="selectedCatLabel">All Categories</span></h2>
+          <p id="selectedCatCount">Showing 0 requests</p>
+        </div>
+        <div class="list-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="showAllCatsBtn">Show All</button>
+          <a href="request.html" class="btn btn-teal btn-sm" id="reportInCatBtn">+ Report in Category</a>
+        </div>
+      </div>
+      <div class="req-list" id="catReqList"></div>
+    </section>
+  </main>
+
+  <script src="categories.js"></script>
+</body>
+</html>

@@ -336,5 +336,21 @@
     updatePreview();
   });
 
+  // Pre-select category from ?category= query parameter
+  const urlCat = new URLSearchParams(window.location.search).get("category");
+  if (urlCat) {
+    const targetCard = Array.from(document.querySelectorAll(".cat-card")).find(
+      (c) => c.dataset.category.toLowerCase() === urlCat.toLowerCase()
+    );
+    if (targetCard) {
+      document.querySelectorAll(".cat-card").forEach((c) => {
+        const active = c === targetCard;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-checked", String(active));
+      });
+      document.getElementById("issueCategory").value = targetCard.dataset.category;
+    }
+  }
+
   updatePreview();
 })();

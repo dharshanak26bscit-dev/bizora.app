@@ -64,3 +64,10 @@
 ### Outputs
 - `track.html`, `track.css`, `track.js` — Dedicated Request Tracker with ID/tracking-code lookup (`?id=BZ-101` deep-link support), copyable unique tracking code (`TRK-2026-<num>-<hash>`), animated 4-stage process stepper (`Submitted` → `Acknowledged` → `In Progress` → `Completed`), chronological activity timeline, attached photo previews, admin stage-advance controls, and mini-grid of all tracked requests.
 - `request.html`, `request.js`, `app.js`, `index.html` — Auto-generates unique tracking codes + initial timeline entries on every new request, links straight to `track.html?id=<ID>` on submission, and adds a **Track Request** link in the dashboard sidebar.
+
+## Prompt 10 — Issue Categories (Road Access, Pedestrian Paths, Public Facilities & Transportation)
+> prompt 10 issue categories:create categoriesforroad access,pedestrian paths,public facilitiies and transformation.
+
+### Outputs
+- `categories.html`, `categories.css`, `categories.js` — Dedicated Issue Categories hub spotlighting **Road Access**, **Pedestrian Paths**, **Public Facilities**, and **Transportation** (mobility & transformation) with live request/open counts, pre-seeded civic sample tickets, click-to-filter request list, and pre-filled `+ Report in Category` links.
+- `index.html`, `request.html`, `request.js`, `requests.html`, `board.html` — Added all four core civic/mobility categories across dropdown filters, category cards, community board chips, and sidebar navigation, plus `?category=` pre-selection support in `request.js`.
