@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" width="800" height="760" role="img" aria-labelledby="bizora-title bizora-desc">
+  <title id="bizora-title">BIZORA Logo</title>
+  <desc id="bizora-desc">Modern BIZORA brand logo combining a blue speech bubble communication icon, three teal connected people linked by an arc, and two overlapping white neighbourhood houses above the bold BIZORA wordmark.</desc>
+
+  <defs>
+    <linearGradient id="bubbleGrad" x1="204" y1="128" x2="596" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2E70"/>
+      <stop offset="58%" stop-color="#0E3D8D"/>
+      <stop offset="100%" stop-color="#1458B8"/>
+    </linearGradient>
+
+    <linearGradient id="tealGrad" x1="270" y1="190" x2="530" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D2C6"/>
+      <stop offset="50%" stop-color="#00B8BC"/>
+      <stop offset="100%" stop-color="#009FB0"/>
+    </linearGradient>
+
+    <linearGradient id="peopleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00CFC5"/>
+      <stop offset="100%" stop-color="#00A6B0"/>
+    </linearGradient>
+
+    <linearGradient id="dotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4C8"/>
+      <stop offset="100%" stop-color="#00A8B2"/>
+    </linearGradient>
+
+    <path id="bubbleShape" d="M 400 128 C 514 128, 596 192, 596 282 C 596 372, 514 436, 400 436 C 371 436, 344 431, 320 422 C 300 448, 276 468, 248 474 C 262 450, 269 422, 266 394 C 226 367, 204 328, 204 282 C 204 192, 286 128, 400 128 Z"/>
+
+    <clipPath id="bubbleClip">
+      <path d="M 400 128 C 514 128, 596 192, 596 282 C 596 372, 514 436, 400 436 C 371 436, 344 431, 320 422 C 300 448, 276 468, 248 474 C 262 450, 269 422, 266 394 C 226 367, 204 328, 204 282 C 204 192, 286 128, 400 128 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Remove this background rect if you need a transparent SVG -->
+  <rect width="800" height="760" fill="#FFFFFF"/>
+
+  <!-- Emblem: Communication speech bubble + connected people + neighbourhood -->
+  <g clip-path="url(#bubbleClip)">
+    <!-- Speech bubble base -->
+    <use href="#bubbleShape" fill="url(#bubbleGrad)"/>
+
+    <!-- Flowing connection arc linking the three community members -->
+    <path d="M 294 252 Q 400 184 506 252" fill="none" stroke="url(#tealGrad)" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Connected People -->
+    <g fill="url(#peopleGrad)" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round">
+      <!-- Left person -->
+      <path d="M 272 346 L 272 308 A 32 30 0 0 1 336 308 L 336 346 Z"/>
+      <circle cx="304" cy="246" r="20"/>
+
+      <!-- Right person -->
+      <path d="M 464 346 L 464 308 A 32 30 0 0 1 528 308 L 528 346 Z"/>
+      <circle cx="496" cy="246" r="20"/>
+
+      <!-- Center person (prominent) -->
+      <path d="M 364 336 L 364 282 A 36 33 0 0 1 436 282 L 436 336 Z"/>
+      <circle cx="400" cy="216" r="23"/>
+    </g>
+
+    <!-- Back/Right neighbourhood house -->
+    <g>
+      <polygon points="452,294 512,332 512,456 392,456 392,332" fill="url(#bubbleGrad)"/>
+      <polyline points="392,456 392,332 452,294 512,332 512,456" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="374,344 452,294 530,344" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Front/Left neighbourhood house -->
+    <g>
+      <polygon points="352,304 416,344 416,456 288,456 288,344" fill="url(#bubbleGrad)"/>
+      <polyline points="288,456 288,344 352,304 416,344 416,456" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="270,356 352,304 434,356" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- Crisp outer wordmark: BIZORA (vector outlines, font-independent) -->
+  <g fill="#0C2E6E" aria-label="BIZORA">
+    <!-- B -->
+    <path fill-rule="evenodd" d="M 186 530 H 217 C 231 530 239 538 239 550 C 239 560 233 567 226 569 C 235 571 242 579 242 591 C 242 604 233 612 218 612 H 186 Z M 202 544 H 215 C 221 544 224 547 224 552 C 224 557 221 560 215 560 H 202 Z M 202 574 H 216 C 223 574 226 578 226 586 C 226 594 223 598 216 598 H 202 Z"/>
+
+    <!-- I -->
+    <rect x="260" y="530" width="16" height="82"/>
+
+    <!-- Z -->
+    <path d="M 294 530 H 352 V 545 L 314 597 H 352 V 612 H 294 V 597 L 332 545 H 294 Z"/>
+
+    <!-- O with teal community hub dot -->
+    <circle cx="411" cy="571" r="33" fill="none" stroke="#0C2E6E" stroke-width="16"/>
+    <circle cx="411" cy="571" r="11.5" fill="url(#dotGrad)"/>
+
+    <!-- R -->
+    <path fill-rule="evenodd" d="M 470 530 H 502 C 517 530 526 539 526 553 C 526 565 519 573 508 575 L 529 612 H 511 L 492 577 H 486 V 612 H 470 Z M 486 544 H 501 C 507 544 510 547 510 553 C 510 559 507 563 501 563 H 486 Z"/>
+
+    <!-- A -->
+    <path fill-rule="evenodd" d="M 572 530 H 588 L 614 612 H 597 L 591 592 H 569 L 563 612 H 546 Z M 580 550 L 572 577 H 588 Z"/>
+  </g>
+</svg>
