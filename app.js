@@ -288,7 +288,26 @@
     document.getElementById("navTotalBadge").textContent = total;
     document.getElementById("navPendingBadge").textContent = pending;
     document.getElementById("navCompletedBadge").textContent = completed;
-    document.getElementById("notifDot").style.display = state.notifUnread ? "block" : "none";
+
+    const waitingAdmin = state.requests.filter((r) => r.status === "Pending" && !r.adminResponded);
+    const alertBadge = document.getElementById("navAlertBadge");
+    if (alertBadge) {
+      alertBadge.textContent = waitingAdmin.length;
+      alertBadge.style.display = waitingAdmin.length ? "" : "none";
+    }
+    const banner = document.getElementById("waitingAdminBanner");
+    if (banner) {
+      if (waitingAdmin.length) {
+        const highWait = waitingAdmin.filter((r) => r.priority === "High").length;
+        banner.hidden = false;
+        document.getElementById("waitingAdminBannerText").textContent =
+          `${waitingAdmin.length} request${waitingAdmin.length > 1 ? "s" : ""} waiting for administrator response${highWait ? ` (${highWait} high priority)` : ""}`;
+      } else {
+        banner.hidden = true;
+      }
+    }
+
+    document.getElementById("notifDot").style.display = (state.notifUnread || waitingAdmin.length > 0) ? "block" : "none";
   }
 
   function renderBarChart() {
@@ -650,15 +669,18 @@
 
     if (action === "start") {
       item.status = "In Progress";
+      item.adminResponded = true;
       showToast(`${id} moved to In Progress`);
     } else if (action === "resolve") {
       item.status = "Completed";
+      item.adminResponded = true;
       item.resolvedBy = "Dharshana K.";
-      state.notifications.unshift({ title: `Ticket #${id} marked Completed`, time: "Just now" });
+      state.notifications.unshift({ title: `Ticket #${id} marked Completed`, time: "Just now", type: "status", unread: true });
       state.notifUnread = true;
       showToast(`${id} marked as Completed!`);
     } else if (action === "reopen") {
       item.status = "Pending";
+      item.adminResponded = false;
       showToast(`${id} reopened and moved to Pending`);
     }
     saveState();
@@ -745,6 +767,30 @@
   }
   document.getElementById("authActionBtn").addEventListener("click", handleAuthNavClick);
   document.getElementById("topbarAuthBtn").addEventListener("click", handleAuthNavClick);
+
+  document.getElementById("quickRemindAdminBtn").addEventListener("click", () => {
+    const waitingAdmin = state.requests.filter((r) => r.status === "Pending" && !r.adminResponded);
+    if (!waitingAdmin.length) {
+      showToast("No requests waiting for administrator response.");
+      return;
+    }
+    const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    waitingAdmin.forEach((r) => {
+      r.reminderCount = (r.reminderCount || 0) + 1;
+      r.lastRemindedAt = timeStr;
+      state.notifications.unshift({
+        title: `Admin response reminder: #${r.id} — ${r.title}`,
+        time: `Sent at ${timeStr}`,
+        type: "reminder",
+        unread: true,
+        ticketId: r.id
+      });
+    });
+    state.notifUnread = true;
+    saveState();
+    renderAll();
+    showToast(`Notified administrators about ${waitingAdmin.length} pending request(s)!`);
+  });
 
   document.getElementById("notifBtn").addEventListener("click", () => {
     const panel = document.getElementById("notifPanel");

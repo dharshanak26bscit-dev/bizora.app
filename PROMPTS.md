@@ -43,3 +43,10 @@
 ### Outputs
 - `messages.html`, `messages.css`, `messages.js` — Dedicated centralized messaging hub with searchable conversation list (`All` / `Direct` / `Groups` / `Unread`), New Conversation modal (optional linked ticket ID), distinct Resident vs Administrator chat bubbles, role-aware quick reply chips, compressed photo attachments, and mobile-responsive thread/chat view persisted in `localStorage`.
 - `index.html`, `app.js` — Synced live unread count badge and recent threads from `bizora_messages_v1` with direct link to `messages.html`.
+
+## Prompt 7 — Notifications for Requests Waiting on Admin Response
+> prompt 7:send notification for requests waiting for administrator responses.
+
+### Outputs
+- `notifications.html`, `notifications.css`, `notifications.js` — Dedicated Notification Center that automatically detects pending requests awaiting administrator response, calculates wait duration & urgency, dispatches individual or bulk admin reminder notifications (plus optional Browser Web Notification API alerts), provides admin `Acknowledge` actions, filterable alert feed, and configurable auto-reminder rules in `localStorage`.
+- `index.html`, `styles.css`, `app.js` — Added waiting-for-admin alert banner with 1-click `Notify Admin` button, live sidebar `Alerts` badge (`#navAlertBadge`), notification dropdown footer link to `notifications.html`, and auto-clearing `adminResponded` tracking when admins start or resolve tickets.

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Notification Center</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <header class="notif-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Notification Center</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="requests.html" class="btn btn-ghost">Requests</a>
+        <a href="messages.html" class="btn btn-ghost">Messages</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Administrator Response Alerts</h1>
+        <p>Automatically tracks requests waiting for administrator response and dispatches instant reminders.</p>
+      </div>
+      <div class="head-buttons">
+        <button type="button" class="btn btn-outline" id="enablePushBtn">Enable Browser Alerts</button>
+        <button type="button" class="btn btn-primary" id="notifyAllBtn">Notify Admin (All Pending)</button>
+      </div>
+    </div>
+
+    <!-- Summary KPI Strip -->
+    <section class="summary-grid" aria-label="Notification summary">
+      <article class="summary-card card-warn">
+        <small>Waiting for Admin</small>
+        <strong id="kpiWaiting">0</strong>
+        <span>Unacknowledged pending tickets</span>
+      </article>
+      <article class="summary-card card-danger">
+        <small>Urgent / Overdue</small>
+        <strong id="kpiUrgent">0</strong>
+        <span>High priority or past threshold</span>
+      </article>
+      <article class="summary-card card-blue">
+        <small>Reminders Sent</small>
+        <strong id="kpiSent">0</strong>
+        <span>Total admin alerts dispatched</span>
+      </article>
+      <article class="summary-card card-teal">
+        <small>Unread Alerts</small>
+        <strong id="kpiUnread">0</strong>
+        <span>In notification feed</span>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <!-- Left: Waiting Requests & Notification Feed -->
+      <section class="main-col">
+        <!-- Waiting Queue Card -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Requests Waiting for Admin Response</h2>
+              <p>Click <strong>Send Reminder</strong> to alert administrators or <strong>Acknowledge</strong> once reviewed.</p>
+            </div>
+          </div>
+          <div class="waiting-list" id="waitingList"></div>
+        </div>
+
+        <!-- Alert History Feed -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Notification Feed</h2>
+              <p>Dispatched reminders, admin acknowledgements &amp; status updates</p>
+            </div>
+            <button type="button" class="link-btn" id="markAllReadBtn">Mark all read</button>
+          </div>
+          <div class="tab-row" id="feedTabs">
+            <button type="button" class="tab-btn active" data-tab="all">All</button>
+            <button type="button" class="tab-btn" data-tab="reminder">Reminders</button>
+            <button type="button" class="tab-btn" data-tab="unread">Unread</button>
+          </div>
+          <div class="feed-list" id="feedList"></div>
+        </div>
+      </section>
+
+      <!-- Right: Reminder Settings -->
+      <aside class="side-col" aria-label="Notification settings">
+        <div class="card settings-card">
+          <h2>Auto-Reminder Rules</h2>
+          <p class="side-desc">Configure when pending requests are flagged as waiting for administrator action.</p>
+
+          <label class="setting-field">
+            <span>Escalation Threshold</span>
+            <select id="thresholdSelect">
+              <option value="0">Immediate (flag all pending)</option>
+              <option value="6">After 6 hours</option>
+              <option value="12">After 12 hours</option>
+              <option value="24">After 24 hours</option>
+            </select>
+          </label>
+
+          <label class="toggle-row">
+            <span>
+              <strong>Browser Push Alerts</strong>
+              <small>Show desktop/mobile notification popup</small>
+            </span>
+            <input type="checkbox" id="toggleBrowserPush">
+          </label>
+
+          <label class="toggle-row">
+            <span>
+              <strong>Urgent-Only Bulk Alerts</strong>
+              <small>Only include High priority in bulk send</small>
+            </span>
+            <input type="checkbox" id="toggleUrgentOnly">
+          </label>
+
+          <label class="toggle-row">
+            <span>
+              <strong>Auto-Flag Resident Messages</strong>
+              <small>Alert admin for unread message threads</small>
+            </span>
+            <input type="checkbox" id="toggleMsgAlerts" checked>
+          </label>
+
+          <button type="button" class="btn btn-teal full-btn" id="saveSettingsBtn">Save Alert Rules</button>
+          <p class="perm-status" id="permStatus">Browser notification permission: checking...</p>
+        </div>
+
+        <div class="card tip-card">
+          <h3>How It Works</h3>
+          <ul>
+            <li>Every new <code>Pending</code> request without an admin acknowledgement appears in the waiting queue.</li>
+            <li>Sending a reminder immediately notifies the dashboard bell icon and notification feed.</li>
+            <li>When an administrator clicks <strong>Acknowledge</strong> or moves a ticket to <code>In Progress</code> / <code>Completed</code>, the waiting alert clears automatically.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="notifications.js"></script>
+</body>
+</html>
