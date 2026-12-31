@@ -211,6 +211,8 @@
   let searchQuery = "";
   let pendingChip = "all";
   let allStatusChip = "all";
+  let dashCategoryFilter = "all";
+  let dashPriorityFilter = "all";
   let chartRange = "7d";
 
   function loadState() {
@@ -441,15 +443,26 @@
     // All Requests Table
     let tableRows = filtered;
     if (allStatusChip !== "all") tableRows = tableRows.filter((r) => r.status === allStatusChip);
+    if (dashCategoryFilter !== "all") tableRows = tableRows.filter((r) => r.category === dashCategoryFilter);
+    if (dashPriorityFilter !== "all") tableRows = tableRows.filter((r) => r.priority === dashPriorityFilter);
     document.getElementById("allRequestsBody").innerHTML = tableRows.length
-      ? tableRows.map((r) => `
+      ? tableRows.map((r) => {
+        const sc = r.status === "Completed" ? "completed" : r.status === "In Progress" ? "progress" : "pending";
+        const statusCell = isAdmin()
+          ? `<select class="inline-status-select st-${sc}" data-inline-status-id="${escapeHtml(r.id)}" aria-label="Status for ${escapeHtml(r.id)}">
+               <option value="Pending"${r.status === "Pending" ? " selected" : ""}>Pending</option>
+               <option value="In Progress"${r.status === "In Progress" ? " selected" : ""}>In Progress</option>
+               <option value="Completed"${r.status === "Completed" ? " selected" : ""}>Completed</option>
+             </select>`
+          : `<span class="badge ${badgeClassForStatus(r.status)}">${escapeHtml(r.status)}</span>`;
+        return `
         <tr>
           <td><strong class="issue-id">${escapeHtml(r.id)}</strong></td>
           <td><strong>${escapeHtml(r.title)}</strong><div style="font-size:0.75rem;color:#5B6B82">${escapeHtml(r.reporter)} &bull; ${escapeHtml(r.date)}</div></td>
           <td><span class="badge badge-cat">${escapeHtml(r.category)}</span></td>
           <td>${escapeHtml(r.location)}</td>
           <td><span class="badge ${badgeClassForPriority(r.priority)}">${escapeHtml(r.priority)}</span></td>
-          <td><span class="badge ${badgeClassForStatus(r.status)}">${escapeHtml(r.status)}</span></td>
+          <td>${statusCell}</td>
           <td>
             <div class="issue-actions">
               ${!isAdmin()
@@ -461,7 +474,8 @@
             </div>
           </td>
         </tr>
-      `).join("")
+      `;
+      }).join("")
       : `<tr><td colspan="7" class="empty-state">No matching requests found.</td></tr>`;
 
     // Announcements
@@ -740,6 +754,32 @@
     allStatusChip = chip.dataset.status;
     e.currentTarget.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
     renderLists();
+  });
+
+  document.getElementById("dashCategoryFilter").addEventListener("change", (e) => {
+    dashCategoryFilter = e.target.value;
+    renderLists();
+  });
+
+  document.getElementById("dashPriorityFilter").addEventListener("change", (e) => {
+    dashPriorityFilter = e.target.value;
+    renderLists();
+  });
+
+  document.addEventListener("change", (e) => {
+    const sel = e.target.closest("[data-inline-status-id]");
+    if (!sel) return;
+    if (!isAdmin()) {
+      showToast("Administrator role is required to update ticket status.");
+      renderLists();
+      return;
+    }
+    const item = state.requests.find((r) => r.id === sel.dataset.inlineStatusId);
+    if (!item) return;
+    item.status = sel.value;
+    saveState();
+    renderAll();
+    showToast(`${item.id} updated to ${item.status}`);
   });
 
   document.querySelectorAll(".seg-btn").forEach((btn) => {

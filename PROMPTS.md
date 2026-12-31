@@ -29,3 +29,10 @@
 ### Outputs
 - `request.html`, `request.css`, `request.js` — Dedicated request submission page featuring Issue Title, visual Category cards (`Maintenance`, `Utilities`, `Security`, `Cleanliness`, `Parking`, `Community`), Block + Specific Location, Priority, Description with live character counters, drag-and-drop & mobile camera Photo Upload (up to 3 images, auto-compressed via Canvas), live Ticket Preview card, and instant confirmation modal saving directly to `localStorage`.
 - `index.html`, `styles.css`, `app.js` — Added sidebar link to `request.html`, upgraded quick-create modal with photo upload, and added clickable photo thumbnail strips with lightbox preview on dashboard issue cards.
+
+## Prompt 5 — All Community Requests with Search, Filter & Status Options
+> prompt 5:display all community requests with search ,filter andstatus options
+
+### Outputs
+- `requests.html`, `requests.css`, `requests.js` — Dedicated All Community Requests explorer with live status summary pills, real-time search, multi-facet filters (Status, Category, Priority, Sort order), Table vs Card Grid layout toggle, inline RBAC-aware status dropdowns (`Pending` / `In Progress` / `Completed`), and request detail modal with attached photo gallery.
+- `index.html`, `styles.css`, `app.js` — Upgraded dashboard All Requests tab with Category & Priority dropdown filters, inline status selector dropdowns, and direct link to `requests.html`.

@@ -306,12 +306,28 @@
                 <h2 class="panel-title">All Community Requests</h2>
                 <p class="panel-desc">Complete log of maintenance, utility, security &amp; community tickets</p>
               </div>
-              <div class="filter-chips" id="allStatusFilters">
-                <button type="button" class="chip active" data-status="all">All</button>
-                <button type="button" class="chip" data-status="Pending">Pending</button>
-                <button type="button" class="chip" data-status="In Progress">In Progress</button>
-                <button type="button" class="chip" data-status="Completed">Completed</button>
-              </div>
+              <a href="requests.html" class="btn btn-primary btn-sm" style="text-decoration:none">Full Explorer &nearr;</a>
+            </div>
+            <div class="filter-chips" id="allStatusFilters">
+              <button type="button" class="chip active" data-status="all">All</button>
+              <button type="button" class="chip" data-status="Pending">Pending</button>
+              <button type="button" class="chip" data-status="In Progress">In Progress</button>
+              <button type="button" class="chip" data-status="Completed">Completed</button>
+              <select id="dashCategoryFilter" class="inline-filter-select" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Security">Security</option>
+                <option value="Cleanliness">Cleanliness</option>
+                <option value="Parking">Parking</option>
+                <option value="Community">Community</option>
+              </select>
+              <select id="dashPriorityFilter" class="inline-filter-select" aria-label="Filter by priority">
+                <option value="all">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
             </div>
             <div class="table-wrap">
               <table class="data-table">
