@@ -107,7 +107,10 @@
         <div class="discuss-support-bar" id="discussSupportBar"></div>
 
         <div class="comments-section">
-          <h3>Neighbor Comments (<span id="commentCount">0</span>)</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="margin:0">Neighbor Comments (<span id="commentCount">0</span>)</h3>
+            <a href="comments.html" id="openFullCommentsLink" style="font-size:0.76rem;font-weight:700;color:#0092A0;text-decoration:none">Share Photos &amp; Info &rarr;</a>
+          </div>
           <div class="comments-list" id="commentsList"></div>
           <form id="commentForm" class="comment-form">
             <input type="text" id="commentInput" required placeholder="Add your feedback or '+1, same issue on my floor'...">

@@ -236,6 +236,8 @@
 
     const comments = r.comments || [];
     document.getElementById("commentCount").textContent = comments.length;
+    const fullLink = document.getElementById("openFullCommentsLink");
+    if (fullLink) fullLink.href = `comments.html?id=${encodeURIComponent(r.id)}`;
     document.getElementById("commentsList").innerHTML = comments.length
       ? comments.map((c) => `
         <div class="comment-item">

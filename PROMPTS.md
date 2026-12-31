@@ -85,3 +85,10 @@
 ### Outputs
 - `teams.html`, `teams.css`, `teams.js` — Dedicated Responsible Teams & Dispatch page featuring 6 specialized teams (`Road & Infrastructure Crew`, `Pedestrian Safety Team`, `Public Facilities Team`, `Transportation & Mobility Unit`, `Electrical & Maintenance`, `Security & Patrol Desk`), SLA & workload meters, `+ Add Team` modal, category-based **Auto-Match**, inline team assignment dropdowns, dispatch instructions modal, and automatic timeline/notification syncing.
 - `index.html`, `admin.html` — Added **Teams & Dispatch** sidebar link and **Assign Teams →** shortcut inside the Administrator Console.
+
+## Prompt 13 — Community Comments & Additional Information
+> prompt 13:community comments -allow residents to comment and share additional information on existing requests. 
+
+### Outputs
+- `comments.html`, `comments.css`, `comments.js` — Dedicated Community Comments hub synced with `bizora_dashboard_state_v1` where residents and admins can browse existing requests, filter `Active` vs `Needs Info`, tag updates (`Additional Info`, `Confirmation (+1)`, `Safety Tip`, `General Update`), attach landmark notes & compressed photos, mark comments `Helpful`, delete own comments (or any comment as Admin), and push live comment alerts.
+- `index.html`, `board.html`, `board.js` — Added **Comments** link in dashboard sidebar and **Share Photos & Info →** deep link from the Community Board discussion modal (`comments.html?id=<ID>`).

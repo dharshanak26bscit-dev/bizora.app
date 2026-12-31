@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Community Comments &amp; Updates</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="comments.css">
+</head>
+<body>
+  <header class="cmt-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Community Comments</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="board.html" class="btn btn-ghost">Board</a>
+        <a href="requests.html" class="btn btn-ghost">Requests</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="commentShell">
+    <!-- Left Request Selector Pane -->
+    <aside class="requests-pane" aria-label="Select a request to discuss">
+      <div class="pane-top">
+        <h1>Request Discussions</h1>
+        <p class="pane-sub">Select any neighborhood request to read updates or share helpful information.</p>
+        <label class="search-wrap" aria-label="Search discussions">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="reqSearch" placeholder="Search ID, title, block..." autocomplete="off">
+        </label>
+        <div class="filter-row" id="reqFilters">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="discussed">Active</button>
+          <button type="button" class="chip" data-filter="quiet">Needs Info</button>
+        </div>
+      </div>
+      <div class="req-list" id="reqList"></div>
+    </aside>
+
+    <!-- Right Comment Thread Pane -->
+    <section class="thread-pane" aria-label="Community comments thread">
+      <div class="thread-header" id="threadHeader"></div>
+
+      <div class="comments-stream" id="commentsStream" aria-live="polite"></div>
+
+      <form class="comment-composer" id="commentForm">
+        <div class="composer-meta-row">
+          <select id="commentTag" aria-label="Comment type">
+            <option value="Additional Info">Additional Info</option>
+            <option value="Confirmation (+1)">Confirmation (+1)</option>
+            <option value="Safety Tip">Safety Tip</option>
+            <option value="General Update">General Update</option>
+          </select>
+          <input type="text" id="commentLocationNote" placeholder="Optional landmark / exact spot...">
+          <input type="file" id="commentPhotoInput" accept="image/*" hidden>
+          <button type="button" class="btn btn-outline btn-sm" id="attachPhotoBtn">+ Photo</button>
+        </div>
+
+        <div class="pending-photo" id="pendingPhotoBox" hidden></div>
+
+        <div class="composer-send-row">
+          <textarea id="commentText" rows="2" required placeholder="Share what you noticed, extra photos, timing, or helpful context for neighbors &amp; admins..."></textarea>
+          <button type="submit" class="btn btn-teal send-btn">Post Comment</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox">
+      <button type="button" class="close-btn" id="closeLightboxBtn" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt="Comment attachment preview">
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="comments.js"></script>
+</body>
+</html>
