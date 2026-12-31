@@ -92,3 +92,10 @@
 ### Outputs
 - `comments.html`, `comments.css`, `comments.js` — Dedicated Community Comments hub synced with `bizora_dashboard_state_v1` where residents and admins can browse existing requests, filter `Active` vs `Needs Info`, tag updates (`Additional Info`, `Confirmation (+1)`, `Safety Tip`, `General Update`), attach landmark notes & compressed photos, mark comments `Helpful`, delete own comments (or any comment as Admin), and push live comment alerts.
 - `index.html`, `board.html`, `board.js` — Added **Comments** link in dashboard sidebar and **Share Photos & Info →** deep link from the Community Board discussion modal (`comments.html?id=<ID>`).
+
+## Prompt 14 — Request Timeline & History
+> prompt14:request timeline -display submission ,review,response and completion history for every request.
+
+### Outputs
+- `timeline.html`, `timeline.css`, `timeline.js` — Dedicated Request Timeline & History audit view displaying **1. Submission → 2. Review → 3. Response → 4. Completion** phase cards for every request, chronological raw event logs, phase filter chips, live search, `+ Log Event` modal for administrators, and CSV history export.
+- `index.html`, `track.html` — Added **Timeline History** link in dashboard sidebar and **Full History** link in the Request Tracker header.

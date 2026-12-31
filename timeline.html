@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Request Timeline &amp; History</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="timeline.css">
+</head>
+<body>
+  <header class="tl-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Request Timeline</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="track.html" class="btn btn-ghost">Tracker</a>
+        <a href="admin.html" class="btn btn-ghost">Admin Console</a>
+        <button type="button" class="btn btn-teal btn-sm" id="exportHistoryBtn">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Full Audit Trail &bull; Every Request</span>
+        <h1>Submission, Review, Response &amp; Completion History</h1>
+        <p>Inspect the complete lifecycle timeline for every neighborhood request from initial resident submission through administrator review, team response, and verified completion.</p>
+      </div>
+      <div class="hero-phases" aria-label="Lifecycle phases">
+        <span class="ph ph-sub">1. Submission</span>
+        <span class="ph ph-rev">2. Review</span>
+        <span class="ph ph-res">3. Response</span>
+        <span class="ph ph-com">4. Completion</span>
+      </div>
+    </section>
+
+    <!-- Summary Counts -->
+    <section class="kpi-row" aria-label="History summary">
+      <article class="kpi k-sub">
+        <small>Submitted</small>
+        <strong id="kpiSubmitted">0</strong>
+        <span>Total history records</span>
+      </article>
+      <article class="kpi k-rev">
+        <small>Reviewed</small>
+        <strong id="kpiReviewed">0</strong>
+        <span>Admin-triaged requests</span>
+      </article>
+      <article class="kpi k-res">
+        <small>Responded</small>
+        <strong id="kpiResponded">0</strong>
+        <span>Assigned / in progress</span>
+      </article>
+      <article class="kpi k-com">
+        <small>Completed</small>
+        <strong id="kpiCompleted">0</strong>
+        <span>Verified &amp; closed</span>
+      </article>
+    </section>
+
+    <!-- Filter Toolbar -->
+    <section class="card toolbar">
+      <label class="search-wrap" aria-label="Search request history">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="tlSearch" placeholder="Search by ID, title, reporter, team, or event note..." autocomplete="off">
+      </label>
+      <div class="chip-group" id="phaseFilters">
+        <button type="button" class="chip active" data-phase="all">All</button>
+        <button type="button" class="chip" data-phase="submission">Awaiting Review</button>
+        <button type="button" class="chip" data-phase="review">Reviewed</button>
+        <button type="button" class="chip" data-phase="response">In Response</button>
+        <button type="button" class="chip" data-phase="completion">Completed</button>
+      </div>
+    </section>
+
+    <!-- Request Timeline List -->
+    <section class="timeline-cards" id="timelineCards" aria-live="polite"></section>
+  </main>
+
+  <!-- Add History Event Modal -->
+  <div class="modal-backdrop" id="eventModal" hidden role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="ticket-id" id="evTicketId">#BZ-101</span>
+          <h2 id="eventModalTitle">Log Timeline Event</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeEvBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="eventForm" class="modal-body">
+        <label class="field">
+          <span>Lifecycle Phase</span>
+          <select id="evPhase">
+            <option value="Review">Review</option>
+            <option value="Response">Response</option>
+            <option value="Completion">Completion</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Actor / Updated By</span>
+          <input type="text" id="evActor" required placeholder="e.g., Dharshana K. or Maintenance Team">
+        </label>
+        <label class="field">
+          <span>History Note</span>
+          <textarea id="evNote" rows="3" required placeholder="Describe the review finding, response action, or completion confirmation..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelEvBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add to History</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="timeline.js"></script>
+</body>
+</html>
