@@ -1,0 +1,17 @@
+{
+  "name": "BIZORA — Community & Neighborhood Hub",
+  "short_name": "BIZORA",
+  "description": "Connected neighborhood requests, messaging, tracking, notifications, and community management.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#082252",
+  "theme_color": "#0B2E70",
+  "icons": [
+    {
+      "src": "bizora-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
