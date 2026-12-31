@@ -352,5 +352,42 @@
     }
   }
 
+  // Live duplicate request check while typing title
+  const STOP_WORDS = new Set(["the", "and", "for", "with", "near", "from", "that", "this", "not", "on", "in", "at", "to", "of", "by", "is"]);
+  function checkDuplicateTitle() {
+    const title = document.getElementById("issueTitle").value.trim().toLowerCase();
+    const box = document.getElementById("dupWarning");
+    if (!box || title.length < 6) {
+      if (box) box.hidden = true;
+      return;
+    }
+    const tokens = title.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+    if (tokens.length < 2) {
+      box.hidden = true;
+      return;
+    }
+    const state = loadState();
+    const matches = (state.requests || [])
+      .filter((r) => !r.mergedInto)
+      .map((r) => {
+        const hay = `${r.title} ${r.location}`.toLowerCase();
+        const hits = tokens.filter((t) => hay.includes(t));
+        return { r, ratio: hits.length / tokens.length, hits };
+      })
+      .filter((x) => x.hits.length >= 2 && x.ratio >= 0.45)
+      .sort((a, b) => b.ratio - a.ratio)
+      .slice(0, 2);
+
+    if (!matches.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = `<strong>Possible duplicate detected:</strong> ` + matches.map(({ r }) =>
+      `#${r.id} "${r.title.replace(/[<>]/g, "")}" (<a href="board.html">support instead</a>)`
+    ).join(" &bull; ");
+  }
+  document.getElementById("issueTitle").addEventListener("input", checkDuplicateTitle);
+
   updatePreview();
 })();

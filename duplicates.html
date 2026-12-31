@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Duplicate Request Detection</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="duplicates.css">
+</head>
+<body>
+  <header class="dup-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Duplicate Detection</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="admin.html" class="btn btn-ghost">Admin Console</a>
+        <a href="request.html" class="btn btn-primary">+ New Request</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Smart Similarity Engine &bull; Cleaner Queue</span>
+        <h1>Detect &amp; Group Duplicate Requests</h1>
+        <p>Automatically compares titles, categories, locations, and descriptions to surface similar complaints — letting you merge duplicates into one unified request while keeping every supporter and comment.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <strong id="kpiGroups">0</strong>
+          <span>Similar Groups</span>
+        </div>
+        <div class="h-stat">
+          <strong id="kpiPotential">0</strong>
+          <span>Potential Dupes</span>
+        </div>
+        <div class="h-stat">
+          <strong id="kpiMerged">0</strong>
+          <span>Merged</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sensitivity Toolbar -->
+    <section class="card toolbar">
+      <div class="slider-group">
+        <label for="thresholdSlider">Similarity Threshold: <strong id="thresholdVal">38%</strong></label>
+        <input type="range" id="thresholdSlider" min="20" max="80" step="2" value="38">
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="rescanBtn">Re-scan Requests</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetDismissedBtn">Reset Dismissed</button>
+      </div>
+    </section>
+
+    <!-- Detected Groups -->
+    <section class="groups-wrap" id="groupsWrap" aria-live="polite"></section>
+
+    <!-- Already Merged Archive -->
+    <section class="card" id="mergedSection" hidden>
+      <h2 class="section-title">Merged Duplicates Archive</h2>
+      <div class="merged-list" id="mergedList"></div>
+    </section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="duplicates.js"></script>
+</body>
+</html>

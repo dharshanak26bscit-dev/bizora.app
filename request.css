@@ -152,6 +152,22 @@ button, input, select, textarea {
   margin-bottom: 16px;
 }
 
+.dup-warning {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--amber-100);
+  border: 1px solid #F6CF97;
+  color: #7C3F05;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.dup-warning a {
+  color: var(--blue-800);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
 /* Form */
 .issue-form {
   display: flex;

@@ -106,3 +106,11 @@
 ### Outputs
 - `highlights.html`, `highlights.css`, `highlights.js` — Dedicated spotlight page highlighting important & urgent community **Accessibility** requests (wheelchair ramp handrail, elevator voice/Braille panel, blocked accessible parking bay), filter chips (`All Highlights`, `Accessibility`, `Urgent / High`, `Pinned by Admin`), 1-click **Alert Admin** button, Pin/Unpin toggle, and **+ Highlight Existing Request** modal with priority escalation.
 - `index.html`, `styles.css`, `app.js` — Added **Issue Highlights** sidebar link and crimson accent framing + impact badge for highlighted/accessibility cards on the dashboard.
+
+## Prompt 16 — Duplicate Request Detection & Grouping
+> prompt 16:duplicate request detection :identify similar complaints and group them together to avoid duplicate entries.
+
+### Outputs
+- `duplicates.html`, `duplicates.css`, `duplicates.js` — Smart Duplicate Detection engine using token similarity + category matching with adjustable sensitivity slider, pre-seeded similar complaints (`BZ-118`, `BZ-119`), matched keyword tags, **Group & Merge** (combining supporters, comments, and photos into the primary ticket + logging timeline history), **Not Duplicates** dismiss controls, and merged archive.
+- `request.html`, `request.css`, `request.js` — Real-time duplicate warning directly beneath the Issue Title field to prevent duplicates before submission with links to support the existing request.
+- `index.html` — Added **Duplicate Check** sidebar link pointing to `duplicates.html`.
