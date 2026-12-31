@@ -50,3 +50,10 @@
 ### Outputs
 - `notifications.html`, `notifications.css`, `notifications.js` — Dedicated Notification Center that automatically detects pending requests awaiting administrator response, calculates wait duration & urgency, dispatches individual or bulk admin reminder notifications (plus optional Browser Web Notification API alerts), provides admin `Acknowledge` actions, filterable alert feed, and configurable auto-reminder rules in `localStorage`.
 - `index.html`, `styles.css`, `app.js` — Added waiting-for-admin alert banner with 1-click `Notify Admin` button, live sidebar `Alerts` badge (`#navAlertBadge`), notification dropdown footer link to `notifications.html`, and auto-clearing `adminResponded` tracking when admins start or resolve tickets.
+
+## Prompt 8 — Community Request Board
+> prompt 8:community request board-allow residents to view and support existing neighbourhood requests.
+
+### Outputs
+- `board.html`, `board.css`, `board.js` — Interactive Community Request Board where residents can browse existing requests, **Support / Upvote** shared concerns with live avatar stacks & counts, filter by category / `Supported by me`, sort by `Most Supported` / `Newest` / `Urgent`, view attached photos in a lightbox, share tickets, and post neighbor comments synced in `localStorage`.
+- `index.html` — Added **Community Board** navigation link in the sidebar pointing to `board.html`.

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Community Request Board</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <header class="board-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Community Board</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="requests.html" class="btn btn-ghost">Requests</a>
+        <a href="messages.html" class="btn btn-ghost">Messages</a>
+        <a href="request.html" class="btn btn-primary">+ New Request</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Strip -->
+    <section class="hero-card" aria-label="Community request board overview">
+      <div class="hero-copy">
+        <span class="hero-kicker">Greenview Heights &bull; Public Neighborhood Board</span>
+        <h1>Support Requests That Matter Most</h1>
+        <p>Browse active neighborhood issues, upvote shared concerns so administrators prioritize them faster, and add supportive comments.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <strong id="statOpen">0</strong>
+          <span>Active Posts</span>
+        </div>
+        <div class="h-stat">
+          <strong id="statVotes">0</strong>
+          <span>Total Supports</span>
+        </div>
+        <div class="h-stat">
+          <strong id="statMine">0</strong>
+          <span>Supported by You</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="controls card" aria-label="Filter and sort community posts">
+      <div class="controls-top">
+        <label class="search-wrap" aria-label="Search board posts">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="boardSearch" placeholder="Search issues, blocks, categories..." autocomplete="off">
+        </label>
+
+        <div class="sort-row" id="sortTabs" role="group" aria-label="Sort posts">
+          <button type="button" class="sort-btn active" data-sort="votes">Most Supported</button>
+          <button type="button" class="sort-btn" data-sort="newest">Newest</button>
+          <button type="button" class="sort-btn" data-sort="urgent">Urgent</button>
+        </div>
+
+        <label class="mine-toggle">
+          <input type="checkbox" id="onlySupportedToggle">
+          <span>Supported by me</span>
+        </label>
+      </div>
+
+      <div class="chip-row" id="categoryChips">
+        <button type="button" class="chip active" data-cat="all">All Categories</button>
+        <button type="button" class="chip" data-cat="Maintenance">Maintenance</button>
+        <button type="button" class="chip" data-cat="Utilities">Utilities</button>
+        <button type="button" class="chip" data-cat="Security">Security</button>
+        <button type="button" class="chip" data-cat="Cleanliness">Cleanliness</button>
+        <button type="button" class="chip" data-cat="Parking">Parking</button>
+        <button type="button" class="chip" data-cat="Community">Community</button>
+      </div>
+    </section>
+
+    <!-- Board Grid -->
+    <section class="board-grid" id="boardGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- Discussion / Comment Modal -->
+  <div class="modal-backdrop" id="discussModal" hidden role="dialog" aria-modal="true" aria-labelledby="discussTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="ticket-id" id="discussId">#BZ-101</span>
+          <h2 id="discussTitle">Issue Title</h2>
+        </div>
+        <button type="button" class="close-btn" data-close="discussModal" aria-label="Close discussion">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="discuss-desc" id="discussDesc"></p>
+        <div class="discuss-photos" id="discussPhotos" hidden></div>
+        <div class="discuss-support-bar" id="discussSupportBar"></div>
+
+        <div class="comments-section">
+          <h3>Neighbor Comments (<span id="commentCount">0</span>)</h3>
+          <div class="comments-list" id="commentsList"></div>
+          <form id="commentForm" class="comment-form">
+            <input type="text" id="commentInput" required placeholder="Add your feedback or '+1, same issue on my floor'...">
+            <button type="submit" class="btn btn-teal btn-sm">Post</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox">
+      <button type="button" class="close-btn lightbox-close" data-close="lightboxModal" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt="Neighborhood issue photo">
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="board.js"></script>
+</body>
+</html>
