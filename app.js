@@ -415,12 +415,14 @@
       ? `<div class="thumb-strip">${item.photos.map((src, i) => `<img src="${src}" alt="Issue photo ${i + 1}" class="issue-thumb" data-photo-src="${src}">`).join("")}</div>`
       : "";
 
+    const isHl = Boolean(item.isHighlighted || (item.impactTag && /access|senior|urgent/i.test(item.impactTag)));
     return `
-      <article class="issue-card">
+      <article class="issue-card${isHl ? " highlighted" : ""}">
         <div class="issue-main">
           <div class="issue-title-row">
             <span class="issue-id">${escapeHtml(item.id)}</span>
             <span class="issue-title">${escapeHtml(item.title)}</span>
+            ${isHl ? `<span class="badge badge-access-hl">${escapeHtml(item.impactTag || "Priority Highlight")}</span>` : ""}
           </div>
           <div class="issue-meta">
             <span class="badge badge-cat">${escapeHtml(item.category)}</span>

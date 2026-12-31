@@ -1146,6 +1146,8 @@ button, input, select, textarea {
 .badge-progress { background: var(--blue-100); color: var(--blue-700); }
 .badge-completed { background: var(--teal-100); color: var(--teal-600); }
 .badge-cat { background: #EEF2F7; color: #3B4C66; }
+.badge-access-hl { background: #FFE8EC; color: #C92A3E; border: 1px solid #F7BFC7; }
+.issue-card.highlighted { border-left: 4px solid #E03E52; background: #FFF9FA; }
 
 /* Table */
 .table-wrap {

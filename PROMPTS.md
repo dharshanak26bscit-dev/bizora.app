@@ -99,3 +99,10 @@
 ### Outputs
 - `timeline.html`, `timeline.css`, `timeline.js` — Dedicated Request Timeline & History audit view displaying **1. Submission → 2. Review → 3. Response → 4. Completion** phase cards for every request, chronological raw event logs, phase filter chips, live search, `+ Log Event` modal for administrators, and CSV history export.
 - `index.html`, `track.html` — Added **Timeline History** link in dashboard sidebar and **Full History** link in the Request Tracker header.
+
+## Prompt 15 — Issue Highlights (Important & Urgent Accessibility Requests)
+> PROMPT 15: issue highlight -highlight importance and urgent community accessibility requests.
+
+### Outputs
+- `highlights.html`, `highlights.css`, `highlights.js` — Dedicated spotlight page highlighting important & urgent community **Accessibility** requests (wheelchair ramp handrail, elevator voice/Braille panel, blocked accessible parking bay), filter chips (`All Highlights`, `Accessibility`, `Urgent / High`, `Pinned by Admin`), 1-click **Alert Admin** button, Pin/Unpin toggle, and **+ Highlight Existing Request** modal with priority escalation.
+- `index.html`, `styles.css`, `app.js` — Added **Issue Highlights** sidebar link and crimson accent framing + impact badge for highlighted/accessibility cards on the dashboard.
