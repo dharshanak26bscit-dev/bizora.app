@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- White speech bubble communication mark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 C73,24 86,35 86,50 C86,65 73,76 54,76 C49,76 44,75 40,73 C37,78 33,82 28,83 C30,78 31,73 30,69 C25,64 22,57 22,50 C22,35 35,24 54,24 Z" />
+    <!-- Teal flowing connection arc -->
+    <path
+        android:strokeColor="#00C4BF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M36,48 Q54,34 72,48" />
+    <!-- Connected people heads -->
+    <path
+        android:fillColor="#00B8BC"
+        android:pathData="M42,46m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#00D2C6"
+        android:pathData="M54,41m-4.6,0a4.6,4.6 0,1 1,9.2 0a4.6,4.6 0,1 1,-9.2 0" />
+    <path
+        android:fillColor="#00B8BC"
+        android:pathData="M66,46m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <!-- Stylized neighbourhood house roofs -->
+    <path
+        android:strokeColor="#0B2E70"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M33,63 L46,54 L59,63 M51,61 L63,53 L75,61" />
+    <path
+        android:strokeColor="#0B2E70"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M37,61 L37,70 L55,70 L55,61" />
+</vector>

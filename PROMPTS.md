@@ -180,3 +180,10 @@
 - `bizora-hub.html`, `bizora-hub.css`, `bizora-hub.js` — Integrated **Application Hub & Database Manager** displaying every connected module with live record counts, database health stats, one-click role switching (`Demo Resident` / `Demo Admin` / `Sign Out`), JSON export/import backup, and demo data reset.
 - `manifest.json` — Web App Manifest (`BIZORA`) ready for installable PWA / Android WebView APK packaging.
 - All 24 `.html` pages wired with `bizora-db.js` and `bizora-nav.js`.
+
+## Android APK Packaging & Cloud Build Pipeline
+- `android/` — Complete native Android Gradle WebView project (`com.bizora.app`, version `1.0.0`, `minSdk 26`, `targetSdk 34`) bundling all 24 BIZORA modules offline inside `assets/www/`, with `localStorage` persistence, native file/camera photo upload (`WebChromeClient.onShowFileChooser`), hardware Back navigation, royal blue status bar, and adaptive vector launcher icon.
+- `sw.js` — Service worker for offline PWA caching of all BIZORA pages and assets.
+- `build-apk.ps1` — PowerShell helper to sync web assets into `android/app/src/main/assets/www/` and compile locally when Gradle/Android SDK is available.
+- `.github/workflows/build-apk.yml` — Automated GitHub Actions workflow compiling, signing, and publishing `bizora-1.0.0.apk` to Actions Artifacts and GitHub Release `v1.0.0`.
+- `apk/README.md` — Exact local paths and download/build instructions.

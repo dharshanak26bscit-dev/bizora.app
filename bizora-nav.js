@@ -217,4 +217,8 @@
   backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
   document.getElementById("bzNavCloseBtn").addEventListener("click", close);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
