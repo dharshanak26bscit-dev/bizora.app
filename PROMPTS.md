@@ -7,3 +7,11 @@
 - `bizora-logo.svg` — Scalable vector logo combining a blue speech bubble, three teal connected people linked by an arc, and two overlapping white neighbourhood houses above the uppercase `BIZORA` wordmark.
 - `bizora-logo-concept-1.jpg` — Generated raster concept with teal-filled figures and `BiZORA` wordmark.
 - `bizora-logo-concept-2.jpg` — Generated raster concept with white silhouettes and uppercase `BIZORA` wordmark featuring a teal hub dot inside the `O`.
+
+## Prompt 2 — Professional Dashboard
+> create a professional dashboard with requestcounts,pending issues,completed requets and quick -aces button. after each prompt ,the prompt should be oushed and commited to my repo. at last after the app creation ,totally 40 commits should be there,41st commit should be the apk
+
+### Outputs
+- `index.html` — Responsive dashboard layout with BIZORA branding, sidebar/mobile bottom nav, KPI summary cards, quick-access toolbar, analytics charts, pending issues queue, completed requests feed, modals, and secondary views.
+- `styles.css` — Modern blue/white/teal theme matching the BIZORA logo, mobile-first responsive grid, hover/transition polish, and APK/WebView-ready layout.
+- `app.js` — Client-side state persisted in `localStorage` with live request counts, pending/in-progress/completed workflows, search/filter chips, SVG bar & donut charts, quick-access modals, notifications, and CSV export.

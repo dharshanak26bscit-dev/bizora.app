@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Neighbourhood &amp; Community Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" data-view="dashboard" aria-label="BIZORA Home">
+          <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-name">BIZORA</span>
+            <span class="brand-sub">Community Hub</span>
+          </div>
+        </a>
+        <button class="sidebar-close icon-btn" id="sidebarClose" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="community-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <div class="community-name">Greenview Heights</div>
+          <div class="community-meta">Block A–D &bull; 148 Homes</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" type="button" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-view="requests">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>All Requests</span>
+          <span class="nav-badge" id="navTotalBadge">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="pending">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Pending Issues</span>
+          <span class="nav-badge nav-badge-warn" id="navPendingBadge">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="completed">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <span>Completed</span>
+          <span class="nav-badge nav-badge-teal" id="navCompletedBadge">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="announcements">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          <span>Announcements</span>
+        </button>
+        <button class="nav-item" type="button" data-view="neighbors">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Neighbors</span>
+        </button>
+        <button class="nav-item" type="button" data-view="messages">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Message Hub</span>
+          <span class="nav-badge nav-badge-teal">3</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="avatar avatar-blue" aria-hidden="true">DK</div>
+          <div class="profile-info">
+            <div class="profile-name">Dharshana K.</div>
+            <div class="profile-role">Community Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Live community requests, pending issues &amp; resolution metrics</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <label class="search-box" aria-label="Search requests and issues">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchInput" placeholder="Search requests, blocks, issues..." autocomplete="off">
+          </label>
+
+          <button class="icon-btn notif-btn" id="notifBtn" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+          </button>
+
+          <button class="btn btn-primary" id="headerNewReqBtn" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="btn-label-desktop">New Request</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Notifications Dropdown -->
+      <div class="notif-panel" id="notifPanel" hidden role="region" aria-label="Recent notifications">
+        <div class="notif-head">
+          <span>Notifications</span>
+          <button type="button" class="link-btn" id="markReadBtn">Mark all read</button>
+        </div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+
+      <!-- View Container -->
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard" aria-label="Dashboard">
+          <!-- KPI Cards Row -->
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-blue" data-jump="requests" tabindex="0">
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+                </div>
+                <span class="trend-pill trend-up">+12% this wk</span>
+              </div>
+              <div class="kpi-value" id="kpiTotal">0</div>
+              <div class="kpi-label">Total Requests</div>
+              <svg class="sparkline" viewBox="0 0 120 28" aria-hidden="true">
+                <polyline fill="none" stroke="#1458B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="2,24 22,19 42,21 62,13 82,15 102,8 118,5"/>
+              </svg>
+            </article>
+
+            <article class="kpi-card kpi-amber" data-jump="pending" tabindex="0">
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                </div>
+                <span class="trend-pill trend-warn" id="kpiHighPriorityPill">0 high priority</span>
+              </div>
+              <div class="kpi-value" id="kpiPending">0</div>
+              <div class="kpi-label">Pending Issues</div>
+              <div class="kpi-submeta" id="kpiInProgressText">0 currently in progress</div>
+            </article>
+
+            <article class="kpi-card kpi-teal" data-jump="completed" tabindex="0">
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                </div>
+                <span class="trend-pill trend-teal" id="kpiRatePill">0% rate</span>
+              </div>
+              <div class="kpi-value" id="kpiCompleted">0</div>
+              <div class="kpi-label">Completed Requests</div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="kpiProgressFill" style="width:0%"></div>
+              </div>
+            </article>
+
+            <article class="kpi-card kpi-navy" data-jump="neighbors" tabindex="0">
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <span class="trend-pill trend-navy">Avg 4.2 hrs</span>
+              </div>
+              <div class="kpi-value">142</div>
+              <div class="kpi-label">Active Neighbors</div>
+              <div class="kpi-submeta">96% block connectivity online</div>
+            </article>
+          </div>
+
+          <!-- Quick-Access Actions -->
+          <section class="panel quick-access-panel" aria-labelledby="quickAccessHeading">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="quickAccessHeading">Quick Access</h2>
+                <p class="panel-desc">Instant actions for requests, issues, alerts &amp; neighborhood tools</p>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <button type="button" class="quick-btn quick-primary" id="qaNewRequest">
+                <span class="qa-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                <span class="qa-title">New Request</span>
+                <span class="qa-hint">Log a service task</span>
+              </button>
+              <button type="button" class="quick-btn quick-warn" id="qaReportIssue">
+                <span class="qa-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+                <span class="qa-title">Report Issue</span>
+                <span class="qa-hint">Flag urgent problem</span>
+              </button>
+              <button type="button" class="quick-btn quick-teal" id="qaAnnouncement">
+                <span class="qa-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+                <span class="qa-title">Post Alert</span>
+                <span class="qa-hint">Notify all blocks</span>
+              </button>
+              <button type="button" class="quick-btn" id="qaMessages">
+                <span class="qa-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="qa-title">Message Hub</span>
+                <span class="qa-hint">3 unread threads</span>
+              </button>
+              <button type="button" class="quick-btn" id="qaDirectory">
+                <span class="qa-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="qa-title">Directory</span>
+                <span class="qa-hint">Find neighbors</span>
+              </button>
+              <button type="button" class="quick-btn" id="qaExport">
+                <span class="qa-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></span>
+                <span class="qa-title">Export CSV</span>
+                <span class="qa-hint">Download report</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Requests Activity</h2>
+                  <p class="panel-desc">Incoming vs completed community requests</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Chart range">
+                  <button type="button" class="seg-btn active" data-range="7d">7D</button>
+                  <button type="button" class="seg-btn" data-range="30d">30D</button>
+                </div>
+              </div>
+              <div class="bar-chart-wrap" id="barChartContainer"></div>
+              <div class="chart-legend">
+                <span><i class="legend-swatch swatch-blue"></i>Incoming</span>
+                <span><i class="legend-swatch swatch-teal"></i>Completed</span>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Status Breakdown</h2>
+                  <p class="panel-desc">Live distribution across all tickets</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-wrap" id="donutChartContainer"></div>
+                <div class="donut-legend" id="donutLegend"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Split Panels: Pending Issues & Completed Requests -->
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Pending Issues</h2>
+                  <p class="panel-desc">Action items needing review or resolution</p>
+                </div>
+                <button type="button" class="link-btn" data-jump="pending">View all &rarr;</button>
+              </div>
+              <div class="filter-chips" id="dashboardPendingFilters">
+                <button type="button" class="chip active" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="High">High Priority</button>
+                <button type="button" class="chip" data-filter="In Progress">In Progress</button>
+              </div>
+              <div class="item-list" id="dashboardPendingList"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recently Completed</h2>
+                  <p class="panel-desc">Latest resolved requests across Greenview Heights</p>
+                </div>
+                <button type="button" class="link-btn" data-jump="completed">View all &rarr;</button>
+              </div>
+              <div class="item-list" id="dashboardCompletedList"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ALL REQUESTS VIEW -->
+        <section class="view" id="view-requests" aria-label="All Requests">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">All Community Requests</h2>
+                <p class="panel-desc">Complete log of maintenance, utility, security &amp; community tickets</p>
+              </div>
+              <div class="filter-chips" id="allStatusFilters">
+                <button type="button" class="chip active" data-status="all">All</button>
+                <button type="button" class="chip" data-status="Pending">Pending</button>
+                <button type="button" class="chip" data-status="In Progress">In Progress</button>
+                <button type="button" class="chip" data-status="Completed">Completed</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Request</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="allRequestsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PENDING ISSUES VIEW -->
+        <section class="view" id="view-pending" aria-label="Pending Issues">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Pending Issues Queue</h2>
+                <p class="panel-desc">Start work or resolve items directly to update dashboard counts</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="pendingViewReportBtn">+ Report Issue</button>
+            </div>
+            <div class="item-list" id="pendingFullList"></div>
+          </div>
+        </section>
+
+        <!-- COMPLETED VIEW -->
+        <section class="view" id="view-completed" aria-label="Completed Requests">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Completed Requests</h2>
+                <p class="panel-desc">Resolved requests and resolution history</p>
+              </div>
+            </div>
+            <div class="item-list" id="completedFullList"></div>
+          </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS VIEW -->
+        <section class="view" id="view-announcements" aria-label="Announcements">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Neighborhood Announcements</h2>
+                <p class="panel-desc">Broadcast updates, alerts, and event notices</p>
+              </div>
+              <button type="button" class="btn btn-teal" id="annViewPostBtn">+ Post Alert</button>
+            </div>
+            <div class="card-stack" id="announcementsList"></div>
+          </div>
+        </section>
+
+        <!-- NEIGHBORS VIEW -->
+        <section class="view" id="view-neighbors" aria-label="Neighbors Directory">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Neighbors Directory</h2>
+                <p class="panel-desc">Block representatives &amp; active community volunteers</p>
+              </div>
+            </div>
+            <div class="neighbors-grid" id="neighborsGrid"></div>
+          </div>
+        </section>
+
+        <!-- MESSAGES VIEW -->
+        <section class="view" id="view-messages" aria-label="Message Hub">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Community Message Hub</h2>
+                <p class="panel-desc">Direct conversations across blocks &amp; maintenance team</p>
+              </div>
+            </div>
+            <div class="card-stack" id="messagesList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Nav (Mobile / APK friendly) -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bottom-nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="requests">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        <span>Requests</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="pending">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Pending</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="completed">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+        <span>Done</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="messages">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chat</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Create Request / Report Issue -->
+  <div class="modal-backdrop" id="requestModal" hidden role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="requestModalTitle">New Community Request</h2>
+        <button type="button" class="icon-btn" data-close="requestModal" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="requestForm" class="modal-form">
+        <label class="field">
+          <span>Title</span>
+          <input type="text" id="reqTitle" required placeholder="e.g., Streetlight flickering near Gate B">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Category</span>
+            <select id="reqCategory">
+              <option value="Maintenance">Maintenance</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Security">Security</option>
+              <option value="Cleanliness">Cleanliness</option>
+              <option value="Community">Community</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select id="reqPriority">
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Location / Block</span>
+            <input type="text" id="reqLocation" required placeholder="e.g., Block B, Floor 2">
+          </label>
+          <label class="field">
+            <span>Reported By</span>
+            <input type="text" id="reqReporter" required value="Dharshana K.">
+          </label>
+        </div>
+        <label class="field">
+          <span>Description</span>
+          <textarea id="reqDesc" rows="3" placeholder="Add brief details so the team can resolve it faster..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="requestModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="reqSubmitBtn">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Post Announcement -->
+  <div class="modal-backdrop" id="annModal" hidden role="dialog" aria-modal="true" aria-labelledby="annModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="annModalTitle">Post Neighborhood Alert</h2>
+        <button type="button" class="icon-btn" data-close="annModal" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="annForm" class="modal-form">
+        <label class="field">
+          <span>Headline</span>
+          <input type="text" id="annTitle" required placeholder="e.g., Water Tank Cleaning Scheduled">
+        </label>
+        <label class="field">
+          <span>Audience</span>
+          <select id="annAudience">
+            <option value="All Blocks">All Blocks</option>
+            <option value="Block A">Block A</option>
+            <option value="Block B">Block B</option>
+            <option value="Block C">Block C</option>
+            <option value="Block D">Block D</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea id="annBody" rows="3" required placeholder="Share clear timing and instructions..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="annModal">Cancel</button>
+          <button type="submit" class="btn btn-teal">Publish Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
