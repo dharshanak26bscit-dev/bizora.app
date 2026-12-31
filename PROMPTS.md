@@ -57,3 +57,10 @@
 ### Outputs
 - `board.html`, `board.css`, `board.js` — Interactive Community Request Board where residents can browse existing requests, **Support / Upvote** shared concerns with live avatar stacks & counts, filter by category / `Supported by me`, sort by `Most Supported` / `Newest` / `Urgent`, view attached photos in a lightbox, share tickets, and post neighbor comments synced in `localStorage`.
 - `index.html` — Added **Community Board** navigation link in the sidebar pointing to `board.html`.
+
+## Prompt 9 — Request Tracking with Unique ID & Process Timeline
+> prompt 9:request trackin:generate a unique ID for every request and display it process.
+
+### Outputs
+- `track.html`, `track.css`, `track.js` — Dedicated Request Tracker with ID/tracking-code lookup (`?id=BZ-101` deep-link support), copyable unique tracking code (`TRK-2026-<num>-<hash>`), animated 4-stage process stepper (`Submitted` → `Acknowledged` → `In Progress` → `Completed`), chronological activity timeline, attached photo previews, admin stage-advance controls, and mini-grid of all tracked requests.
+- `request.html`, `request.js`, `app.js`, `index.html` — Auto-generates unique tracking codes + initial timeline entries on every new request, links straight to `track.html?id=<ID>` on submission, and adds a **Track Request** link in the dashboard sidebar.

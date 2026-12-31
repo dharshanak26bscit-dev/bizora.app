@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Track Request Progress</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="track.css">
+</head>
+<body>
+  <header class="track-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Request Tracker</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="requests.html" class="btn btn-ghost">Requests</a>
+        <a href="board.html" class="btn btn-ghost">Board</a>
+        <a href="request.html" class="btn btn-primary">+ New Request</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Lookup Hero -->
+    <section class="lookup-hero" aria-label="Track request by unique ID">
+      <h1>Track Your Request Progress</h1>
+      <p>Enter a unique Request ID (like <code>BZ-101</code>) or Tracking Code to inspect live stage progress and timeline updates.</p>
+
+      <form id="lookupForm" class="lookup-form">
+        <input type="search" id="lookupInput" placeholder="Enter Request ID or Tracking Code (e.g., BZ-102)..." autocomplete="off">
+        <button type="submit" class="btn btn-teal">Track Now</button>
+      </form>
+
+      <div class="quick-ids" id="quickIds"></div>
+    </section>
+
+    <!-- Active Tracked Request -->
+    <section class="card tracker-card" id="trackerCard" aria-live="polite"></section>
+
+    <!-- All Requests Mini Tracker Grid -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>All Active &amp; Completed Request IDs</h2>
+          <p>Click any request card to inspect its unique tracking code and live process timeline.</p>
+        </div>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="track.js"></script>
+</body>
+</html>

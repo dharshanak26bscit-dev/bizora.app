@@ -275,33 +275,46 @@
       return Number.isFinite(n) && n > max ? n : max;
     }, 100) + 1;
 
+    const uniqueSuffix = Math.random().toString(36).slice(2, 6).toUpperCase().padStart(4, "0");
+    const trackingCode = `TRK-2026-${nextNum}-${uniqueSuffix}`;
+    const createdDate = new Date().toISOString().slice(0, 10);
+
     const newTicket = {
       id: `BZ-${nextNum}`,
+      trackingCode,
       title,
       category,
       priority,
       status: "Pending",
       location: `${block}, ${spot}`,
       reporter: reporter || "Resident",
-      date: new Date().toISOString().slice(0, 10),
+      date: createdDate,
+      createdAt: new Date().toISOString(),
       description,
-      photos: uploadedPhotos.map((p) => p.dataUrl)
+      photos: uploadedPhotos.map((p) => p.dataUrl),
+      timeline: [
+        { stage: "Submitted", note: `Request #BZ-${nextNum} logged with tracking code ${trackingCode}.`, time: createdDate }
+      ]
     };
 
     state.requests.unshift(newTicket);
     if (!Array.isArray(state.notifications)) state.notifications = [];
     state.notifications.unshift({
       title: `New ${priority.toLowerCase()} request #${newTicket.id}: ${title}`,
-      time: "Just now"
+      time: "Just now",
+      type: "reminder",
+      unread: true
     });
     state.notifUnread = true;
 
     if (!saveState(state)) return;
 
-    document.getElementById("successTicketId").textContent = `#${newTicket.id}`;
+    document.getElementById("successTicketId").textContent = `#${newTicket.id} • ${trackingCode}`;
+    const trackBtn = document.getElementById("trackNewBtn");
+    if (trackBtn) trackBtn.href = `track.html?id=${encodeURIComponent(newTicket.id)}`;
     document.getElementById("successMsg").textContent = uploadedPhotos.length
-      ? `Logged with ${uploadedPhotos.length} photo(s) under ${category} (${newTicket.location}).`
-      : `Logged under ${category} (${newTicket.location}) and visible on the dashboard.`;
+      ? `Logged with ${uploadedPhotos.length} photo(s) under ${category} (${newTicket.location}). Save your unique ID to track progress.`
+      : `Logged under ${category} (${newTicket.location}). Save your unique ID to track progress anytime.`;
     document.getElementById("successModal").hidden = false;
   });
 

@@ -896,17 +896,26 @@
       return Number.isFinite(m) && m > max ? m : max;
     }, 100) + 1;
 
+    const uniqueSuffix = Math.random().toString(36).slice(2, 6).toUpperCase().padStart(4, "0");
+    const trackingCode = `TRK-2026-${nextNum}-${uniqueSuffix}`;
+    const today = new Date().toISOString().slice(0, 10);
+
     const newItem = {
       id: `BZ-${nextNum}`,
+      trackingCode,
       title: document.getElementById("reqTitle").value.trim(),
       category: document.getElementById("reqCategory").value,
       priority: document.getElementById("reqPriority").value,
       status: "Pending",
       location: document.getElementById("reqLocation").value.trim(),
       reporter: document.getElementById("reqReporter").value.trim(),
-      date: new Date().toISOString().slice(0, 10),
+      date: today,
+      createdAt: new Date().toISOString(),
       description: document.getElementById("reqDesc").value.trim(),
-      photos: modalPhotoDataUrl ? [modalPhotoDataUrl] : []
+      photos: modalPhotoDataUrl ? [modalPhotoDataUrl] : [],
+      timeline: [
+        { stage: "Submitted", note: `Request #BZ-${nextNum} logged with code ${trackingCode}.`, time: today }
+      ]
     };
 
     state.requests.unshift(newItem);
