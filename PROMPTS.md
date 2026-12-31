@@ -156,3 +156,10 @@
 ### Outputs
 - `workload.html`, `workload.css`, `workload.js` — Dedicated **Administrator Workload Management** console showing per-admin pending/active/completed counts, adjustable capacity threshold slider (`Balanced` / `Moderate` / `Overloaded`), inline SVG workload distribution chart, click-to-filter assignment table with inline reassignment dropdowns, one-click **Auto-Balance Open** (distributes unassigned open tickets to the least-loaded admin), RBAC guard, and CSV export (`bizora-admin-workload.csv`).
 - `index.html`, `admin.html` — Added **Workload** links in the dashboard sidebar and Admin Console header.
+
+## Prompt 23 — Edit Submitted Requests & Update Missing Info
+> prompt 23 :allow residents to edit submitted requests and update missing information,
+
+### Outputs
+- `edit-request.html`, `edit-request.css`, `edit-request.js` — Resident self-service editor to modify submitted requests and fill in missing information (`Location`, `Landmark`, `Contact Phone`, `Preferred Inspection Time`, `Detailed Description`, and `Photos` up to 3 compressed images). Includes live **Request Completeness %** progress meter, missing-field badges, `Missing Info` / `Mine` / `Open Only` picker filters, `?id=` deep-link support, **Revert Changes**, revision edit history log, and automatic timeline & admin alert updates.
+- `index.html`, `requests.html`, `track.js` — Added **Edit Request** sidebar link, **Edit Info** header shortcut, and **Edit / Add Info** button inside the Request Tracker.

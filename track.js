@@ -213,6 +213,7 @@
         </div>
         <div class="tracker-actions">
           ${isAdmin() ? `<button type="button" class="btn btn-primary btn-sm" data-advance="${esc(req.id)}">${nextLabel}</button>` : ""}
+          <a href="edit-request.html?id=${encodeURIComponent(req.id)}" class="btn btn-ghost btn-sm">Edit / Add Info</a>
           <a href="messages.html" class="btn btn-ghost btn-sm">Message Team</a>
         </div>
       </div>

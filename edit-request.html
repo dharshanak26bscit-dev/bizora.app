@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Edit Submitted Requests</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="edit-request.css">
+</head>
+<body>
+  <header class="er-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Edit Requests</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="requests.html" class="btn btn-ghost">All Requests</a>
+        <a href="track.html" class="btn btn-ghost">Track</a>
+        <a href="request.html" class="btn btn-primary">+ New Request</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Resident</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Resident Self-Service &bull; Update Details Anytime</span>
+        <h1>Edit Requests &amp; Update Missing Information</h1>
+        <p>Select any submitted request to refine its title, add a detailed description, fill in missing location or contact details, and attach updated photos.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <strong id="kpiTotal">0</strong>
+          <span>Editable</span>
+        </div>
+        <div class="h-stat stat-amber">
+          <strong id="kpiMissing">0</strong>
+          <span>Missing Info</span>
+        </div>
+        <div class="h-stat stat-teal">
+          <strong id="kpiComplete">0</strong>
+          <span>100% Complete</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="editor-grid">
+      <!-- Left: Request Picker -->
+      <aside class="card picker-card" aria-label="Select submitted request">
+        <div class="picker-top">
+          <h2>Your Submitted Requests</h2>
+          <input type="search" id="reqSearch" class="search-input" placeholder="Search ID, title, block..." autocomplete="off">
+          <div class="chip-row" id="pickerFilters">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="missing">Missing Info</button>
+            <button type="button" class="chip" data-filter="mine">Mine</button>
+            <button type="button" class="chip" data-filter="open">Open Only</button>
+          </div>
+        </div>
+        <div class="req-list" id="reqList"></div>
+      </aside>
+
+      <!-- Right: Edit Form -->
+      <section class="card form-card" aria-label="Edit request details">
+        <div class="empty-select" id="emptySelect" hidden>
+          Select a request on the left to edit its details or fill in missing information.
+        </div>
+
+        <div id="editorWrap">
+          <div class="editor-head">
+            <div>
+              <div class="id-row">
+                <span class="ticket-id" id="editTicketId">#BZ-101</span>
+                <span class="badge b-status" id="editStatusBadge">Pending</span>
+                <span class="badge b-edited" id="editCountBadge" hidden>Edited 0&times;</span>
+              </div>
+              <h2 id="editHeading">Edit Request Details</h2>
+            </div>
+            <a href="track.html" class="btn btn-ghost btn-sm" id="trackLink">Track &rarr;</a>
+          </div>
+
+          <!-- Completeness Progress -->
+          <div class="completeness-box" id="completenessBox">
+            <div class="comp-top">
+              <span>Request Completeness</span>
+              <strong id="compPct">0%</strong>
+            </div>
+            <div class="comp-track"><span id="compFill" style="width:0%"></span></div>
+            <div class="missing-pills" id="missingPills"></div>
+          </div>
+
+          <div class="completed-notice" id="completedNotice" hidden role="status">
+            This request is already marked <strong>Completed</strong>. You can still update missing contact notes or view its history, or submit a new request if the issue recurred.
+          </div>
+
+          <div class="alert-banner" id="formAlert" hidden role="alert"></div>
+
+          <form id="editForm" class="edit-form" novalidate>
+            <label class="field">
+              <span class="lbl-row">Issue Title <span class="req-star">*</span></span>
+              <input type="text" id="edTitle" maxlength="80" required placeholder="Clear summary of the issue">
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Category <span class="req-star">*</span></span>
+                <select id="edCategory">
+                  <option value="Road Access">Road Access</option>
+                  <option value="Pedestrian Paths">Pedestrian Paths</option>
+                  <option value="Public Facilities">Public Facilities</option>
+                  <option value="Transportation">Transportation</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Utilities">Utilities</option>
+                  <option value="Security">Security</option>
+                  <option value="Cleanliness">Cleanliness</option>
+                  <option value="Parking">Parking</option>
+                  <option value="Community">Community</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Priority</span>
+                <select id="edPriority">
+                  <option value="Low">Low — Routine</option>
+                  <option value="Medium">Medium — Standard</option>
+                  <option value="High">High — Urgent</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="lbl-row">Location / Block <span class="req-star">*</span> <em class="miss-tag" id="missLocation" hidden>Missing</em></span>
+                <input type="text" id="edLocation" required placeholder="e.g., Block B, Floor 2, near Lift 1">
+              </label>
+              <label class="field">
+                <span class="lbl-row">Nearby Landmark <em class="miss-tag" id="missLandmark" hidden>Missing</em></span>
+                <input type="text" id="edLandmark" placeholder="e.g., Opposite security cabin or park gate">
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="lbl-row">Contact Phone <em class="miss-tag" id="missPhone" hidden>Missing</em></span>
+                <input type="tel" id="edPhone" placeholder="e.g., +91 98765 43210">
+              </label>
+              <label class="field">
+                <span class="lbl-row">Best Time to Inspect <em class="miss-tag" id="missTime" hidden>Missing</em></span>
+                <select id="edBestTime">
+                  <option value="">Not specified</option>
+                  <option value="Morning (8 AM - 12 PM)">Morning (8 AM – 12 PM)</option>
+                  <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                  <option value="Evening (4 PM - 8 PM)">Evening (4 PM – 8 PM)</option>
+                  <option value="Anytime">Anytime</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="lbl-row">Detailed Description <span class="req-star">*</span> <em class="miss-tag" id="missDesc" hidden>Needs detail</em></span>
+              <textarea id="edDesc" rows="4" maxlength="500" required placeholder="Provide clear details, when it happens, and any safety concerns..."></textarea>
+            </label>
+
+            <div class="field">
+              <div class="lbl-row">
+                <span>Attached Photos <em class="miss-tag" id="missPhotos" hidden>Missing</em></span>
+                <small id="photoCountLabel">0 / 3 photos</small>
+              </div>
+              <div class="photo-toolbar">
+                <input type="file" id="edPhotoInput" accept="image/*" multiple hidden>
+                <button type="button" class="btn btn-outline btn-sm" id="addPhotoBtn">+ Add / Replace Photo</button>
+                <span class="photo-hint">Auto-compressed JPG/PNG/WebP</span>
+              </div>
+              <div class="photo-grid" id="edPhotoGrid"></div>
+            </div>
+
+            <label class="field">
+              <span>Summary of Changes <small style="font-weight:500;color:#5B6B82">(Optional note for admin)</small></span>
+              <input type="text" id="edChangeNote" placeholder="e.g., Added missing phone number, landmark & clearer photo">
+            </label>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="revertBtn">Revert Changes</button>
+              <button type="submit" class="btn btn-teal">Save Updated Request</button>
+            </div>
+          </form>
+
+          <!-- Edit Revision Log -->
+          <div class="rev-section" id="revSection" hidden>
+            <h3>Recent Edit History</h3>
+            <div class="rev-list" id="revList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="edit-request.js"></script>
+</body>
+</html>
