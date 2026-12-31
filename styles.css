@@ -238,6 +238,58 @@ button, input, select, textarea {
   color: rgba(255, 255, 255, 0.68);
 }
 
+.sidebar-auth-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 0;
+}
+
+.role-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.role-badge-admin {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.role-badge-resident {
+  background: var(--teal-400);
+  color: #082252;
+}
+
+.auth-switch-link {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-400);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-switch-link:hover {
+  text-decoration: underline;
+}
+
+.topbar-auth-btn {
+  text-decoration: none;
+}
+
+.admin-only-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: #F1F5F9;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px dashed #CBD5E1;
+}
+
 .sidebar-backdrop {
   display: none;
   position: fixed;

@@ -1,5 +1,23 @@
 (() => {
   const STORAGE_KEY = "bizora_dashboard_state_v1";
+  const SESSION_KEY = "bizora_session_v1";
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.role) return parsed;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  let session = loadSession();
+  function isAdmin() {
+    // Default preview without session retains admin view; resident session enforces resident permissions
+    return !session || session.role === "administrator";
+  }
 
   const DEFAULT_DATA = {
     requests: [
@@ -362,10 +380,15 @@
 
   function issueCardMarkup(item) {
     const isCompleted = item.status === "Completed";
-    const actionBtns = isCompleted
-      ? `<button type="button" class="btn btn-sm btn-ghost" data-action="reopen" data-id="${item.id}">Reopen</button>`
-      : `${item.status === "Pending" ? `<button type="button" class="btn btn-sm btn-start" data-action="start" data-id="${item.id}">Start</button>` : ""}
-         <button type="button" class="btn btn-sm btn-resolve" data-action="resolve" data-id="${item.id}">Resolve</button>`;
+    let actionBtns = "";
+    if (isAdmin()) {
+      actionBtns = isCompleted
+        ? `<button type="button" class="btn btn-sm btn-ghost" data-action="reopen" data-id="${item.id}">Reopen</button>`
+        : `${item.status === "Pending" ? `<button type="button" class="btn btn-sm btn-start" data-action="start" data-id="${item.id}">Start</button>` : ""}
+           <button type="button" class="btn btn-sm btn-resolve" data-action="resolve" data-id="${item.id}">Resolve</button>`;
+    } else {
+      actionBtns = `<span class="admin-only-label" title="Switch to Administrator role to manage tickets">Admin only</span>`;
+    }
 
     return `
       <article class="issue-card">
@@ -424,7 +447,9 @@
           <td><span class="badge ${badgeClassForStatus(r.status)}">${escapeHtml(r.status)}</span></td>
           <td>
             <div class="issue-actions">
-              ${r.status === "Completed"
+              ${!isAdmin()
+                ? `<span class="admin-only-label">Admin only</span>`
+                : r.status === "Completed"
                 ? `<button type="button" class="btn btn-sm btn-ghost" data-action="reopen" data-id="${r.id}">Reopen</button>`
                 : `${r.status === "Pending" ? `<button type="button" class="btn btn-sm btn-start" data-action="start" data-id="${r.id}">Start</button>` : ""}
                    <button type="button" class="btn btn-sm btn-resolve" data-action="resolve" data-id="${r.id}">Resolve</button>`}
@@ -475,7 +500,40 @@
     `).join("");
   }
 
+  function applyRoleUI() {
+    const avatar = document.getElementById("sidebarAvatar");
+    const nameEl = document.getElementById("sidebarUserName");
+    const roleEl = document.getElementById("sidebarUserRole");
+    const badge = document.getElementById("sidebarRoleBadge");
+    const authBtn = document.getElementById("authActionBtn");
+    const topBtn = document.getElementById("topbarAuthBtn");
+    const admin = isAdmin();
+
+    if (session) {
+      avatar.textContent = session.initials || "BZ";
+      nameEl.textContent = session.name;
+      roleEl.textContent = session.unitOrDept || (admin ? "Administrator" : "Resident");
+      badge.textContent = admin ? "Administrator" : "Resident";
+      badge.className = `role-badge ${admin ? "role-badge-admin" : "role-badge-resident"}`;
+      authBtn.textContent = "Sign Out";
+      topBtn.textContent = `${admin ? "Admin" : "Resident"} • Out`;
+    } else {
+      avatar.textContent = "DK";
+      nameEl.textContent = "Guest Preview";
+      roleEl.textContent = "Not signed in";
+      badge.textContent = "Demo Admin";
+      badge.className = "role-badge role-badge-admin";
+      authBtn.textContent = "Sign In / Register";
+      topBtn.textContent = "Sign In";
+    }
+
+    document.getElementById("qaAnnouncement").style.display = admin ? "" : "none";
+    document.getElementById("annViewPostBtn").style.display = admin ? "" : "none";
+    document.getElementById("qaExport").style.display = admin ? "" : "none";
+  }
+
   function renderAll() {
+    applyRoleUI();
     updateKPIs();
     renderBarChart();
     renderDonutChart();
@@ -540,6 +598,10 @@
   }
 
   function handleItemAction(action, id) {
+    if (!isAdmin()) {
+      showToast("Administrator role is required to update ticket status.");
+      return;
+    }
     const item = state.requests.find((r) => r.id === id);
     if (!item) return;
 
@@ -606,11 +668,33 @@
   document.getElementById("qaNewRequest").addEventListener("click", () => openRequestModal("Medium", false));
   document.getElementById("qaReportIssue").addEventListener("click", () => openRequestModal("High", true));
   document.getElementById("pendingViewReportBtn").addEventListener("click", () => openRequestModal("High", true));
-  document.getElementById("qaAnnouncement").addEventListener("click", openAnnModal);
-  document.getElementById("annViewPostBtn").addEventListener("click", openAnnModal);
+  document.getElementById("qaAnnouncement").addEventListener("click", () => {
+    if (!isAdmin()) return showToast("Only administrators can post alerts.");
+    openAnnModal();
+  });
+  document.getElementById("annViewPostBtn").addEventListener("click", () => {
+    if (!isAdmin()) return showToast("Only administrators can post alerts.");
+    openAnnModal();
+  });
   document.getElementById("qaMessages").addEventListener("click", () => switchView("messages"));
   document.getElementById("qaDirectory").addEventListener("click", () => switchView("neighbors"));
-  document.getElementById("qaExport").addEventListener("click", exportCSV);
+  document.getElementById("qaExport").addEventListener("click", () => {
+    if (!isAdmin()) return showToast("Only administrators can export reports.");
+    exportCSV();
+  });
+
+  function handleAuthNavClick(e) {
+    if (session) {
+      e.preventDefault();
+      try {
+        localStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch (_) {}
+      window.location.href = "auth.html";
+    }
+  }
+  document.getElementById("authActionBtn").addEventListener("click", handleAuthNavClick);
+  document.getElementById("topbarAuthBtn").addEventListener("click", handleAuthNavClick);
 
   document.getElementById("notifBtn").addEventListener("click", () => {
     const panel = document.getElementById("notifPanel");
@@ -678,7 +762,7 @@
     state.notifUnread = true;
     saveState();
     e.target.reset();
-    document.getElementById("reqReporter").value = "Dharshana K.";
+    document.getElementById("reqReporter").value = session ? session.name : "Dharshana K.";
     document.getElementById("requestModal").hidden = true;
     renderAll();
     showToast(`Created ${newItem.id} successfully!`);

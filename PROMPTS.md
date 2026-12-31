@@ -15,3 +15,10 @@
 - `index.html` — Responsive dashboard layout with BIZORA branding, sidebar/mobile bottom nav, KPI summary cards, quick-access toolbar, analytics charts, pending issues queue, completed requests feed, modals, and secondary views.
 - `styles.css` — Modern blue/white/teal theme matching the BIZORA logo, mobile-first responsive grid, hover/transition polish, and APK/WebView-ready layout.
 - `app.js` — Client-side state persisted in `localStorage` with live request counts, pending/in-progress/completed workflows, search/filter chips, SVG bar & donut charts, quick-access modals, notifications, and CSV export.
+
+## Prompt 3 — Resident & Administrator Registration/Login
+> create a registrationand login page for residents and administrators with separate user roles.
+
+### Outputs
+- `auth.html`, `auth.css`, `auth.js` — Dedicated split-screen Sign In & Registration portal with Resident vs Administrator role switcher, role-specific registration fields (Block/Apartment for residents, Department + `BIZORA-ADMIN` invite code for administrators), password show/hide & strength meter, demo accounts (`ananya@bizora.app` / `admin@bizora.app`), and `localStorage`/`sessionStorage` session persistence.
+- `index.html`, `styles.css`, `app.js` — Integrated role-based access control: personalized sidebar profile & role badge, Sign In / Sign Out switching, and admin-only permissions for ticket resolution, alert publishing, and CSV export.
