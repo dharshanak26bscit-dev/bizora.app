@@ -149,3 +149,10 @@
 ### Outputs
 - `comm-history.html`, `comm-history.css`, `comm-history.js` — Centralized **Admin Communication History** archive aggregating every request's linked Message Hub threads, community comments, admin review notes, team dispatch instructions, and dedicated `commLog` entries into a single searchable transcript with channel/type filters, manual response logging (including phone/in-person notes), and `.txt` transcript export.
 - `index.html`, `admin.html` — Added **Comm History** links in the dashboard sidebar and Admin Console header.
+
+## Prompt 22 — Administrator Workload Management
+> prompt 22:workload management;display administrator assignments and pending workloads
+
+### Outputs
+- `workload.html`, `workload.css`, `workload.js` — Dedicated **Administrator Workload Management** console showing per-admin pending/active/completed counts, adjustable capacity threshold slider (`Balanced` / `Moderate` / `Overloaded`), inline SVG workload distribution chart, click-to-filter assignment table with inline reassignment dropdowns, one-click **Auto-Balance Open** (distributes unassigned open tickets to the least-loaded admin), RBAC guard, and CSV export (`bizora-admin-workload.csv`).
+- `index.html`, `admin.html` — Added **Workload** links in the dashboard sidebar and Admin Console header.

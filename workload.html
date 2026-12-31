@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Administrator Workload Management</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="workload.css">
+</head>
+<body>
+  <header class="wl-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Workload Manager</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="admin.html" class="btn btn-ghost">Admin Console</a>
+        <a href="teams.html" class="btn btn-ghost">Teams</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Admin Mode</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="role-warning" id="residentWarning" hidden role="alert">
+      <span>Viewing in read-only mode as a <strong>Resident</strong>. Switch to an Administrator account to reassign or balance workloads.</span>
+      <button type="button" class="btn btn-primary btn-sm" id="switchAdminBtn">Switch to Demo Admin</button>
+    </div>
+
+    <section class="hero">
+      <div>
+        <span class="kicker">Capacity Planning &bull; Live Assignment Balance</span>
+        <h1>Administrator Workload Management</h1>
+        <p>Monitor every administrator's active assignments, pending queue, and high-priority load in real time — and rebalance tickets with one click to prevent bottlenecks.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-light btn-sm" id="exportWorkloadBtn">Export CSV</button>
+        <button type="button" class="btn btn-teal btn-sm" id="autoBalanceBtn">Auto-Balance Open</button>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Workload summary metrics">
+      <article class="kpi k-blue">
+        <small>Active Administrators</small>
+        <strong id="kpiAdmins">0</strong>
+        <span>On-duty assignment owners</span>
+      </article>
+      <article class="kpi k-amber">
+        <small>Pending Workload</small>
+        <strong id="kpiPending">0</strong>
+        <span id="kpiHighHint">0 high priority open</span>
+      </article>
+      <article class="kpi k-navy">
+        <small>In Progress</small>
+        <strong id="kpiProgress">0</strong>
+        <span>Actively handled right now</span>
+      </article>
+      <article class="kpi k-red">
+        <small>Unassigned Open</small>
+        <strong id="kpiUnassigned">0</strong>
+        <span id="kpiAvgHint">Avg 0 open / admin</span>
+      </article>
+    </section>
+
+    <!-- Charts & Load Capacity Grid -->
+    <div class="analytics-grid">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Workload Distribution Chart</h2>
+            <p>Open (Pending &amp; In Progress) vs Completed requests per administrator</p>
+          </div>
+          <div class="legend">
+            <span><i class="sw sw-amber"></i>Pending</span>
+            <span><i class="sw sw-blue"></i>In Progress</span>
+            <span><i class="sw sw-teal"></i>Completed</span>
+          </div>
+        </div>
+        <div id="workloadChartWrap" class="chart-wrap"></div>
+      </section>
+
+      <section class="card capacity-guide">
+        <div class="card-head">
+          <div>
+            <h2>Capacity Settings</h2>
+            <p>Adjust maximum recommended open tickets per administrator</p>
+          </div>
+        </div>
+        <label class="cap-slider-label" for="capacitySlider">
+          <span>Target Max Open / Admin:</span>
+          <strong id="capacityVal">4</strong>
+        </label>
+        <input type="range" id="capacitySlider" min="2" max="10" step="1" value="4">
+        <div class="status-key">
+          <div class="key-row"><span class="load-tag tag-ok">Balanced</span><span>Under 60% of capacity</span></div>
+          <div class="key-row"><span class="load-tag tag-mid">Moderate</span><span>60% – 99% of capacity</span></div>
+          <div class="key-row"><span class="load-tag tag-high">Overloaded</span><span>100%+ of capacity</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Per-Administrator Workload Cards -->
+    <section aria-labelledby="adminCardsHeading">
+      <div class="section-head">
+        <h2 id="adminCardsHeading">Administrator Assignments &amp; Load</h2>
+        <p>Click any administrator card to filter the assignments table below.</p>
+      </div>
+      <div class="admins-grid" id="adminsGrid"></div>
+    </section>
+
+    <!-- Assignment & Rebalance Queue -->
+    <section class="card" aria-label="Pending workload queue">
+      <div class="queue-head">
+        <div>
+          <h2 id="queueTitle">All Administrator Assignments</h2>
+          <p>Reassign pending tickets inline to shift workload off overloaded administrators.</p>
+        </div>
+        <div class="queue-filters">
+          <input type="search" id="wlSearch" class="search-input" placeholder="Search ticket or assignee..." autocomplete="off">
+          <div class="chip-row" id="wlChips">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="pending">Pending Only</button>
+            <button type="button" class="chip" data-filter="open">All Open</button>
+            <button type="button" class="chip" data-filter="unassigned">Unassigned</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearAdminFilterBtn" hidden>Show All Admins</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Request</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Assigned Administrator</th>
+              <th>Category &amp; Location</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="wlTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="workload.js"></script>
+</body>
+</html>
