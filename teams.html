@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Responsible Teams &amp; Dispatch</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="teams.css">
+</head>
+<body>
+  <header class="teams-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Teams &amp; Dispatch</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="admin.html" class="btn btn-ghost">Admin Console</a>
+        <a href="track.html" class="btn btn-ghost">Tracker</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Admin Mode</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="role-warning" id="residentWarning" hidden role="alert">
+      <span>Only <strong>Administrators</strong> can assign or dispatch requests to teams. Viewing in read-only mode.</span>
+      <button type="button" class="btn btn-primary btn-sm" id="switchAdminBtn">Switch to Demo Admin</button>
+    </div>
+
+    <div class="page-head">
+      <div>
+        <h1>Assign Requests to Responsible Teams</h1>
+        <p>Route neighborhood issues to specialized departments, balance active team workload, and track dispatch SLAs.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-outline" id="autoAssignBtn">Auto-Match by Category</button>
+        <button type="button" class="btn btn-teal" id="addTeamBtn">+ Add Team</button>
+      </div>
+    </div>
+
+    <!-- Teams Overview Cards -->
+    <section class="teams-grid" id="teamsGrid" aria-label="Responsible teams"></section>
+
+    <!-- Dispatch Table -->
+    <section class="card" aria-label="Team assignment queue">
+      <div class="queue-head">
+        <div>
+          <h2 id="queueHeading">All Requests Dispatch Queue</h2>
+          <p id="queueSub">Assign a responsible team to update status, notify the team, and log tracking history.</p>
+        </div>
+        <div class="queue-filters">
+          <button type="button" class="chip active" data-qfilter="all">All</button>
+          <button type="button" class="chip" data-qfilter="unassigned">Unassigned</button>
+          <button type="button" class="chip" data-qfilter="assigned">Assigned</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearTeamFilterBtn" hidden>Show All Teams</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Request</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Suggested Team</th>
+              <th>Assigned Team</th>
+              <th>Dispatch Note</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="dispatchBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Team Modal -->
+  <div class="modal-backdrop" id="addTeamModal" hidden role="dialog" aria-modal="true" aria-labelledby="addTeamTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="addTeamTitle">Create Responsible Team</h2>
+        <button type="button" class="close-btn" data-close="addTeamModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="addTeamForm" class="modal-body">
+        <label class="field">
+          <span>Team Name</span>
+          <input type="text" id="teamName" required placeholder="e.g., Drainage & Stormwater Crew">
+        </label>
+        <div class="field-grid">
+          <label class="field">
+            <span>Team Lead</span>
+            <input type="text" id="teamLead" required placeholder="e.g., Rajesh M.">
+          </label>
+          <label class="field">
+            <span>Response SLA (hours)</span>
+            <input type="number" id="teamSla" min="1" max="168" value="12" required>
+          </label>
+        </div>
+        <div class="field-grid">
+          <label class="field">
+            <span>Primary Category</span>
+            <select id="teamCategory">
+              <option value="Road Access">Road Access</option>
+              <option value="Pedestrian Paths">Pedestrian Paths</option>
+              <option value="Public Facilities">Public Facilities</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Security">Security</option>
+              <option value="Cleanliness">Cleanliness</option>
+              <option value="Community">Community</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Members Count</span>
+            <input type="number" id="teamMembers" min="1" max="50" value="4" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Contact Extension / Email</span>
+          <input type="text" id="teamContact" placeholder="ext. 214 or team@bizora.app">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close="addTeamModal">Cancel</button>
+          <button type="submit" class="btn btn-teal btn-sm">Create Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dispatch Note Modal -->
+  <div class="modal-backdrop" id="noteModal" hidden role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Dispatch Instructions</h2>
+        <button type="button" class="close-btn" data-close="noteModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="noteForm" class="modal-body">
+        <p class="note-sub" id="noteTicketLabel"></p>
+        <label class="field">
+          <span>Responsible Team</span>
+          <select id="noteTeamSelect"></select>
+        </label>
+        <label class="field">
+          <span>Instructions for Team</span>
+          <textarea id="noteText" rows="3" placeholder="e.g., Bring LED floodlight ladder and inspect relay panel before 5 PM..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close="noteModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save &amp; Dispatch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="teams.js"></script>
+</body>
+</html>

@@ -78,3 +78,10 @@
 ### Outputs
 - `admin.html`, `admin.css`, `admin.js` — Dedicated Administrator Console with an Administrators Team roster (`+ Add Administrator`), live workload counters, click-to-filter by assignee, inline **Assign Admin** & **Status** dropdowns, bulk assign / bulk complete actions, detailed Review modal (priority, target due date, internal review note, photo gallery, delete), automatic timeline syncing to `track.html`, CSV export, and RBAC resident warning banner.
 - `index.html` — Added **Admin Console** link in the sidebar pointing to `admin.html`.
+
+## Prompt 12 — Assign Requests to Responsible Teams
+> prompt12:allow administrators to assign requests to responsible teams.
+
+### Outputs
+- `teams.html`, `teams.css`, `teams.js` — Dedicated Responsible Teams & Dispatch page featuring 6 specialized teams (`Road & Infrastructure Crew`, `Pedestrian Safety Team`, `Public Facilities Team`, `Transportation & Mobility Unit`, `Electrical & Maintenance`, `Security & Patrol Desk`), SLA & workload meters, `+ Add Team` modal, category-based **Auto-Match**, inline team assignment dropdowns, dispatch instructions modal, and automatic timeline/notification syncing.
+- `index.html`, `admin.html` — Added **Teams & Dispatch** sidebar link and **Assign Teams →** shortcut inside the Administrator Console.
