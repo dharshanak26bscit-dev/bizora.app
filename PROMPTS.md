@@ -71,3 +71,10 @@
 ### Outputs
 - `categories.html`, `categories.css`, `categories.js` — Dedicated Issue Categories hub spotlighting **Road Access**, **Pedestrian Paths**, **Public Facilities**, and **Transportation** (mobility & transformation) with live request/open counts, pre-seeded civic sample tickets, click-to-filter request list, and pre-filled `+ Report in Category` links.
 - `index.html`, `request.html`, `request.js`, `requests.html`, `board.html` — Added all four core civic/mobility categories across dropdown filters, category cards, community board chips, and sidebar navigation, plus `?category=` pre-selection support in `request.js`.
+
+## Prompt 11 — Administrator Management Console
+> prompt 11:create an administrators and to review ,assign and manage community requests.
+
+### Outputs
+- `admin.html`, `admin.css`, `admin.js` — Dedicated Administrator Console with an Administrators Team roster (`+ Add Administrator`), live workload counters, click-to-filter by assignee, inline **Assign Admin** & **Status** dropdowns, bulk assign / bulk complete actions, detailed Review modal (priority, target due date, internal review note, photo gallery, delete), automatic timeline syncing to `track.html`, CSV export, and RBAC resident warning banner.
+- `index.html` — Added **Admin Console** link in the sidebar pointing to `admin.html`.

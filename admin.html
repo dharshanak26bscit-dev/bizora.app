@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Administrator Management Console</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Admin Console</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="requests.html" class="btn btn-ghost">Requests</a>
+        <a href="notifications.html" class="btn btn-ghost">Alerts</a>
+        <a href="messages.html" class="btn btn-ghost">Messages</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Admin Mode</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Resident Read-Only Warning Banner -->
+    <div class="role-warning" id="residentWarning" hidden role="alert">
+      <span>You are currently signed in as a <strong>Resident</strong>. Switch to an Administrator account to review, assign, and manage requests.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" id="switchDemoAdminBtn">Switch to Demo Admin</button>
+        <a href="auth.html?role=administrator" class="btn btn-ghost btn-sm">Admin Login</a>
+      </div>
+    </div>
+
+    <div class="page-head">
+      <div>
+        <h1>Administrator Request Management</h1>
+        <p>Review incoming neighborhood tickets, assign owners, update priorities, add review notes, and track completion.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-outline" id="addAdminBtn">+ Add Administrator</button>
+        <button type="button" class="btn btn-teal" id="exportReportBtn">Export CSV</button>
+      </div>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Management metrics">
+      <article class="kpi-card k-blue">
+        <small>Total Requests</small>
+        <strong id="kpiTotal">0</strong>
+        <span>Across all categories</span>
+      </article>
+      <article class="kpi-card k-warn">
+        <small>Unassigned</small>
+        <strong id="kpiUnassigned">0</strong>
+        <span>Need an administrator owner</span>
+      </article>
+      <article class="kpi-card k-navy">
+        <small>In Progress</small>
+        <strong id="kpiInProgress">0</strong>
+        <span>Actively being resolved</span>
+      </article>
+      <article class="kpi-card k-teal">
+        <small>Completed</small>
+        <strong id="kpiCompleted">0</strong>
+        <span id="kpiRate">0% resolution rate</span>
+      </article>
+    </section>
+
+    <!-- Main Split: Requests Console & Admin Team Roster -->
+    <div class="console-grid">
+      <section class="card console-main" aria-label="Review and assign requests">
+        <div class="toolbar">
+          <label class="search-wrap" aria-label="Search requests">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="adminSearch" placeholder="Search ID, title, location, assignee..." autocomplete="off">
+          </label>
+          <select id="assignFilter" aria-label="Filter by assignment">
+            <option value="all">All Assignments</option>
+            <option value="unassigned">Unassigned Only</option>
+            <option value="assigned">Assigned Only</option>
+          </select>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="bulk-bar" id="bulkBar" hidden>
+          <span id="selectedCount">0 selected</span>
+          <div class="bulk-actions">
+            <select id="bulkAssignee"></select>
+            <button type="button" class="btn btn-primary btn-sm" id="bulkAssignBtn">Assign Selected</button>
+            <button type="button" class="btn btn-teal btn-sm" id="bulkCompleteBtn">Mark Completed</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:36px"><input type="checkbox" id="selectAllChk" aria-label="Select all visible requests"></th>
+                <th>Ticket</th>
+                <th>Category &amp; Priority</th>
+                <th>Assigned Admin</th>
+                <th>Status</th>
+                <th>Review</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Admin Team Roster -->
+      <aside class="card team-panel" aria-label="Administrators roster">
+        <div class="team-head">
+          <h2>Administrators Team</h2>
+          <span class="team-count" id="teamCount">0</span>
+        </div>
+        <p class="team-sub">Click an administrator to filter tickets assigned to them.</p>
+        <div class="team-list" id="teamList"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Review & Manage Drawer / Modal -->
+  <div class="modal-backdrop" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="ticket-id" id="reviewId">#BZ-101</span>
+          <h2 id="reviewTitle">Review Request</h2>
+        </div>
+        <button type="button" class="close-btn" data-close="reviewModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="reviewForm" class="modal-body">
+        <p class="review-desc" id="reviewDesc"></p>
+        <div class="review-meta" id="reviewMeta"></div>
+        <div class="review-photos" id="reviewPhotos" hidden></div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Assign Administrator</span>
+            <select id="revAssignee"></select>
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select id="revPriority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Status</span>
+            <select id="revStatus">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Target Due Date</span>
+            <input type="date" id="revDueDate">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Administrator Review Note</span>
+          <textarea id="revNote" rows="3" placeholder="Add inspection note, contractor info, or resolution summary..."></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger btn-sm" id="deleteTicketBtn" style="margin-right:auto">Delete</button>
+          <a href="track.html" class="btn btn-ghost btn-sm" id="revTrackLink">Track &rarr;</a>
+          <button type="button" class="btn btn-ghost btn-sm" data-close="reviewModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Administrator Modal -->
+  <div class="modal-backdrop" id="addAdminModal" hidden role="dialog" aria-modal="true" aria-labelledby="addAdminTitle">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="addAdminTitle">Add Administrator</h2>
+        <button type="button" class="close-btn" data-close="addAdminModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="addAdminForm" class="modal-body">
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" id="newAdminName" required placeholder="e.g., Ramesh Kumar">
+        </label>
+        <label class="field">
+          <span>Role / Department</span>
+          <select id="newAdminDept">
+            <option value="Road & Civic Admin">Road &amp; Civic Admin</option>
+            <option value="Maintenance Lead">Maintenance Lead</option>
+            <option value="Security Officer">Security Officer</option>
+            <option value="Utilities Manager">Utilities Manager</option>
+            <option value="Transportation Coordinator">Transportation Coordinator</option>
+            <option value="Community Admin">Community Admin</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="newAdminEmail" required placeholder="ramesh@bizora.app">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close="addAdminModal">Cancel</button>
+          <button type="submit" class="btn btn-teal btn-sm">Add to Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
