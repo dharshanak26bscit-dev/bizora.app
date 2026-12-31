@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Community Accessibility Feedback</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+  <header class="fb-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Community Feedback</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="highlights.html" class="btn btn-ghost">Highlights</a>
+        <a href="categories.html" class="btn btn-ghost">Categories</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Resident</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Greenview Heights &bull; Inclusive Neighborhoods</span>
+        <h1>Share Accessibility Feedback &amp; Suggestions</h1>
+        <p>Help make our roads, footpaths, public facilities, and transportation safer and more accessible for everyone — including seniors, children, and wheelchair users.</p>
+      </div>
+      <div class="score-box">
+        <div class="score-num" id="avgScore">0.0</div>
+        <div class="score-stars" id="avgStars" aria-hidden="true">★★★★★</div>
+        <span id="totalReviewsLabel">0 resident reviews</span>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Feedback Submission Form -->
+      <section class="card form-card" aria-label="Submit accessibility feedback">
+        <h2>Submit Suggestion or Rating</h2>
+        <p class="card-sub">Every idea is visible to neighbors for upvoting and reviewed by community administrators.</p>
+
+        <form id="feedbackForm" class="fb-form">
+          <div class="field">
+            <span>Accessibility Area</span>
+            <select id="fbArea" required>
+              <option value="Pedestrian Paths">Pedestrian Paths &amp; Footpaths</option>
+              <option value="Road Access">Road Access &amp; Ramps</option>
+              <option value="Public Facilities">Public Facilities &amp; Parks</option>
+              <option value="Transportation">Transportation &amp; Transit Stops</option>
+              <option value="Wheelchair & Senior Access">Wheelchair &amp; Senior Access</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span>Feedback Type</span>
+            <select id="fbType">
+              <option value="Suggestion">Improvement Suggestion</option>
+              <option value="Compliment">What's Working Well</option>
+              <option value="Concern">Accessibility Barrier</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span>Your Accessibility Rating</span>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rate accessibility from 1 to 5 stars">
+              <button type="button" class="star-btn active" data-star="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn active" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn active" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn active" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+              <span id="starLabel" class="star-label">4 / 5</span>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="fbTitle" required maxlength="80" placeholder="e.g., Add tactile paving near Block B bus stop">
+          </label>
+
+          <label class="field">
+            <span>Suggestion / Details</span>
+            <textarea id="fbMessage" rows="3" required maxlength="450" placeholder="Explain how this change will improve neighborhood accessibility..."></textarea>
+          </label>
+
+          <label class="toggle-line">
+            <input type="checkbox" id="fbAnonymous">
+            <span>Post anonymously as <strong>Neighbor</strong></span>
+          </label>
+
+          <button type="submit" class="btn btn-teal full-btn">Submit Feedback</button>
+        </form>
+      </section>
+
+      <!-- Community Suggestions Feed -->
+      <section class="feed-col">
+        <div class="card">
+          <div class="dist-head">
+            <h2>Rating Breakdown</h2>
+            <span id="implementedCount" class="impl-pill">0 implemented</span>
+          </div>
+          <div class="dist-bars" id="distBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="feed-toolbar">
+            <h2>Neighborhood Suggestions</h2>
+            <div class="filter-controls">
+              <select id="fbFilterArea" aria-label="Filter by area">
+                <option value="all">All Areas</option>
+                <option value="Pedestrian Paths">Pedestrian Paths</option>
+                <option value="Road Access">Road Access</option>
+                <option value="Public Facilities">Public Facilities</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Wheelchair & Senior Access">Wheelchair &amp; Senior Access</option>
+              </select>
+              <select id="fbSort" aria-label="Sort feedback">
+                <option value="votes">Most Upvoted</option>
+                <option value="newest">Newest</option>
+              </select>
+            </div>
+          </div>
+          <div class="fb-list" id="fbList" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="feedback.js"></script>
+</body>
+</html>

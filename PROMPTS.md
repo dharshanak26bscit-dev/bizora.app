@@ -135,3 +135,10 @@
 ### Outputs
 - `daily-report.html`, `daily-report.css`, `daily-report.js` — Printable **Daily Activity Report** with date picker & quick day pills, live KPI summary (`Daily Submissions`, `Pending Issues`, `Completed Activities`, `Completion Rate`), inline SVG submission-vs-completion trend chart, 3 structured report columns, **Print / PDF**, and **Export CSV**.
 - `index.html` — Added **Daily Report** link in the sidebar pointing to `daily-report.html`.
+
+## Prompt 20 — Community Accessibility Feedback
+> prompt20:community feedback :allow residents to share suggestions and feedback about neighbourhood  accessibility. 
+
+### Outputs
+- `feedback.html`, `feedback.css`, `feedback.js` — Inclusive **Community Accessibility Feedback** portal with 1–5 star rating picker, accessibility area & type selectors (`Suggestion`, `Compliment`, `Concern`), anonymous posting option, live community rating score & distribution bars, upvoting, area filtering, and admin status tracking (`Under Review` / `Planned` / `Implemented`).
+- `index.html` — Added **Feedback** link in the sidebar pointing to `feedback.html`.
