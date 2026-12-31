@@ -390,6 +390,10 @@
       actionBtns = `<span class="admin-only-label" title="Switch to Administrator role to manage tickets">Admin only</span>`;
     }
 
+    const photosMarkup = Array.isArray(item.photos) && item.photos.length
+      ? `<div class="thumb-strip">${item.photos.map((src, i) => `<img src="${src}" alt="Issue photo ${i + 1}" class="issue-thumb" data-photo-src="${src}">`).join("")}</div>`
+      : "";
+
     return `
       <article class="issue-card">
         <div class="issue-main">
@@ -403,6 +407,7 @@
             <span class="badge ${badgeClassForStatus(item.status)}">${escapeHtml(item.status)}</span>
             <span>${escapeHtml(item.location)}</span>
           </div>
+          ${photosMarkup}
         </div>
         <div class="issue-actions">${actionBtns}</div>
       </article>
@@ -637,6 +642,13 @@
       return;
     }
 
+    const photoThumb = e.target.closest("[data-photo-src]");
+    if (photoThumb) {
+      document.getElementById("lightboxImg").src = photoThumb.dataset.photoSrc;
+      document.getElementById("photoLightbox").hidden = false;
+      return;
+    }
+
     const actionBtn = e.target.closest("[data-action]");
     if (actionBtn) {
       handleItemAction(actionBtn.dataset.action, actionBtn.dataset.id);
@@ -738,6 +750,35 @@
     });
   });
 
+  let modalPhotoDataUrl = "";
+  const reqPhotoInput = document.getElementById("reqPhotoInput");
+  const modalPhotoPreview = document.getElementById("modalPhotoPreview");
+  reqPhotoInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !file.type.startsWith("image/")) {
+      modalPhotoDataUrl = "";
+      modalPhotoPreview.hidden = true;
+      modalPhotoPreview.innerHTML = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        modalPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+        modalPhotoPreview.innerHTML = `<img src="${modalPhotoDataUrl}" alt="Selected photo">`;
+        modalPhotoPreview.hidden = false;
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
   document.getElementById("requestForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const nextNum = state.requests.reduce((max, r) => {
@@ -754,7 +795,8 @@
       location: document.getElementById("reqLocation").value.trim(),
       reporter: document.getElementById("reqReporter").value.trim(),
       date: new Date().toISOString().slice(0, 10),
-      description: document.getElementById("reqDesc").value.trim()
+      description: document.getElementById("reqDesc").value.trim(),
+      photos: modalPhotoDataUrl ? [modalPhotoDataUrl] : []
     };
 
     state.requests.unshift(newItem);
@@ -762,6 +804,9 @@
     state.notifUnread = true;
     saveState();
     e.target.reset();
+    modalPhotoDataUrl = "";
+    modalPhotoPreview.hidden = true;
+    modalPhotoPreview.innerHTML = "";
     document.getElementById("reqReporter").value = session ? session.name : "Dharshana K.";
     document.getElementById("requestModal").hidden = true;
     renderAll();
@@ -791,6 +836,7 @@
       document.getElementById("requestModal").hidden = true;
       document.getElementById("annModal").hidden = true;
       document.getElementById("notifPanel").hidden = true;
+      document.getElementById("photoLightbox").hidden = true;
       closeMobileSidebar();
     }
   });

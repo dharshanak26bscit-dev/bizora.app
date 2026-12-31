@@ -53,6 +53,10 @@
           <span>Completed</span>
           <span class="nav-badge nav-badge-teal" id="navCompletedBadge">0</span>
         </button>
+        <a class="nav-item nav-link-item" href="request.html">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Submit Request</span>
+        </a>
         <button class="nav-item" type="button" data-view="announcements">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
           <span>Announcements</span>
@@ -470,7 +474,13 @@
           <span>Description</span>
           <textarea id="reqDesc" rows="3" placeholder="Add brief details so the team can resolve it faster..."></textarea>
         </label>
+        <label class="field">
+          <span>Attach Photo <small style="font-weight:500;color:#5B6B82">(Optional)</small></span>
+          <input type="file" id="reqPhotoInput" accept="image/*">
+          <div class="modal-photo-preview" id="modalPhotoPreview" hidden></div>
+        </label>
         <div class="modal-actions">
+          <a href="request.html" class="btn btn-ghost" style="margin-right:auto;text-decoration:none">Full Form &nearr;</a>
           <button type="button" class="btn btn-ghost" data-close="requestModal">Cancel</button>
           <button type="submit" class="btn btn-primary" id="reqSubmitBtn">Submit Request</button>
         </div>
@@ -511,6 +521,14 @@
           <button type="submit" class="btn btn-teal">Publish Alert</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Attached Photos -->
+  <div class="modal-backdrop" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="Issue photo preview">
+    <div class="lightbox-card">
+      <button type="button" class="icon-btn lightbox-close" data-close="photoLightbox" aria-label="Close photo">&times;</button>
+      <img id="lightboxImg" src="" alt="Attached issue photo">
     </div>
   </div>
 

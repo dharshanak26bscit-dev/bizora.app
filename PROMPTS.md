@@ -22,3 +22,10 @@
 ### Outputs
 - `auth.html`, `auth.css`, `auth.js` — Dedicated split-screen Sign In & Registration portal with Resident vs Administrator role switcher, role-specific registration fields (Block/Apartment for residents, Department + `BIZORA-ADMIN` invite code for administrators), password show/hide & strength meter, demo accounts (`ananya@bizora.app` / `admin@bizora.app`), and `localStorage`/`sessionStorage` session persistence.
 - `index.html`, `styles.css`, `app.js` — Integrated role-based access control: personalized sidebar profile & role badge, Sign In / Sign Out switching, and admin-only permissions for ticket resolution, alert publishing, and CSV export.
+
+## Prompt 4 — Issue / Request Form with Photo Upload
+> prompt 4:create a request form with issue tittle description ,location,category and photo upload.
+
+### Outputs
+- `request.html`, `request.css`, `request.js` — Dedicated request submission page featuring Issue Title, visual Category cards (`Maintenance`, `Utilities`, `Security`, `Cleanliness`, `Parking`, `Community`), Block + Specific Location, Priority, Description with live character counters, drag-and-drop & mobile camera Photo Upload (up to 3 images, auto-compressed via Canvas), live Ticket Preview card, and instant confirmation modal saving directly to `localStorage`.
+- `index.html`, `styles.css`, `app.js` — Added sidebar link to `request.html`, upgraded quick-create modal with photo upload, and added clickable photo thumbnail strips with lightbox preview on dashboard issue cards.
