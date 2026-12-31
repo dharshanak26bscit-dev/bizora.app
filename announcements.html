@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Neighborhood Announcements</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="announcements.css">
+</head>
+<body>
+  <header class="ann-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Announcements</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="resident-notifications.html" class="btn btn-ghost">Resident Inbox</a>
+        <a href="admin.html" class="btn btn-ghost">Admin Console</a>
+        <a href="auth.html" class="role-pill" id="rolePill">Admin Mode</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="kicker">Greenview Heights &bull; Official Broadcast Board</span>
+        <h1>Important Neighborhood Announcements</h1>
+        <p>Official updates, safety advisories, scheduled maintenance notices, and community events shared directly by administrators with residents across every block.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-teal" id="newAnnBtn">+ Publish Announcement</button>
+      </div>
+    </section>
+
+    <!-- Summary Strip -->
+    <section class="kpi-grid" aria-label="Announcement statistics">
+      <article class="kpi k-blue">
+        <small>Total Broadcasts</small>
+        <strong id="kpiTotal">0</strong>
+        <span>Published notices</span>
+      </article>
+      <article class="kpi k-amber">
+        <small>Pinned Notices</small>
+        <strong id="kpiPinned">0</strong>
+        <span>Highlighted at top</span>
+      </article>
+      <article class="kpi k-red">
+        <small>Urgent Alerts</small>
+        <strong id="kpiUrgent">0</strong>
+        <span>Action / safety notices</span>
+      </article>
+      <article class="kpi k-teal">
+        <small>Acknowledged</small>
+        <strong id="kpiAck">0</strong>
+        <span>Marked read by residents</span>
+      </article>
+    </section>
+
+    <!-- Filter Toolbar -->
+    <section class="card toolbar">
+      <div class="search-row">
+        <label class="search-wrap" aria-label="Search announcements">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="annSearch" placeholder="Search headlines, block notices, events..." autocomplete="off">
+        </label>
+        <select id="audFilter" aria-label="Filter by audience">
+          <option value="all">All Blocks / Audiences</option>
+          <option value="All Blocks">All Blocks</option>
+          <option value="Block A">Block A</option>
+          <option value="Block B">Block B</option>
+          <option value="Block C">Block C</option>
+          <option value="Block D">Block D</option>
+        </select>
+        <label class="pin-toggle">
+          <input type="checkbox" id="pinnedOnlyToggle">
+          <span>Pinned only</span>
+        </label>
+      </div>
+
+      <div class="chip-row" id="catChips">
+        <button type="button" class="chip active" data-cat="all">All</button>
+        <button type="button" class="chip" data-cat="Urgent Alert">Urgent Alert</button>
+        <button type="button" class="chip" data-cat="Maintenance">Maintenance</button>
+        <button type="button" class="chip" data-cat="Community Event">Community Event</button>
+        <button type="button" class="chip" data-cat="Safety Notice">Safety Notice</button>
+        <button type="button" class="chip" data-cat="Policy Update">Policy Update</button>
+      </div>
+    </section>
+
+    <!-- Pinned Section -->
+    <section id="pinnedSection" hidden>
+      <div class="sec-label">Pinned &amp; Priority Notices</div>
+      <div class="ann-grid" id="pinnedGrid"></div>
+    </section>
+
+    <!-- All Announcements -->
+    <section>
+      <div class="sec-label" id="regularSecLabel">Latest Announcements</div>
+      <div class="ann-grid" id="annGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Create / Edit Announcement Modal -->
+  <div class="modal-backdrop" id="annModal" hidden role="dialog" aria-modal="true" aria-labelledby="annModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="annModalTitle">Publish Neighborhood Announcement</h2>
+        <button type="button" class="close-btn" id="closeAnnBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="annForm" class="modal-body">
+        <label class="field">
+          <span>Headline</span>
+          <input type="text" id="annTitle" required maxlength="90" placeholder="e.g., Water Supply Maintenance — Saturday Morning">
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Category</span>
+            <select id="annCategory">
+              <option value="Urgent Alert">Urgent Alert</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Community Event">Community Event</option>
+              <option value="Safety Notice">Safety Notice</option>
+              <option value="Policy Update">Policy Update</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Target Audience</span>
+            <select id="annAudience">
+              <option value="All Blocks">All Blocks</option>
+              <option value="Block A">Block A</option>
+              <option value="Block B">Block B</option>
+              <option value="Block C">Block C</option>
+              <option value="Block D">Block D</option>
+              <option value="Block A & B">Block A &amp; B</option>
+              <option value="Block C & D">Block C &amp; D</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Event / Effective Date</span>
+            <input type="text" id="annEffective" placeholder="e.g., Jan 3, 2027 • 9:00 AM">
+          </label>
+          <label class="field">
+            <span>Expires On <small>(Optional)</small></span>
+            <input type="date" id="annExpiry">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Announcement Message</span>
+          <textarea id="annBody" rows="4" required maxlength="600" placeholder="Write clear details, timing, affected blocks, and emergency contact if relevant..."></textarea>
+        </label>
+
+        <label class="toggle-line">
+          <input type="checkbox" id="annPinned">
+          <span><strong>Pin to top</strong> &amp; highlight as priority notice</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelAnnBtn">Cancel</button>
+          <button type="submit" class="btn btn-teal btn-sm" id="annSubmitBtn">Publish Broadcast</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="announcements.js"></script>
+</body>
+</html>

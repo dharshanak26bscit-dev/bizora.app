@@ -163,3 +163,10 @@
 ### Outputs
 - `edit-request.html`, `edit-request.css`, `edit-request.js` — Resident self-service editor to modify submitted requests and fill in missing information (`Location`, `Landmark`, `Contact Phone`, `Preferred Inspection Time`, `Detailed Description`, and `Photos` up to 3 compressed images). Includes live **Request Completeness %** progress meter, missing-field badges, `Missing Info` / `Mine` / `Open Only` picker filters, `?id=` deep-link support, **Revert Changes**, revision edit history log, and automatic timeline & admin alert updates.
 - `index.html`, `requests.html`, `track.js` — Added **Edit Request** sidebar link, **Edit Info** header shortcut, and **Edit / Add Info** button inside the Request Tracker.
+
+## Prompt 24 — Administrator Announcements Board
+> prompt 24:create an announcement section for administrators to share important neighbourhood,
+
+### Outputs
+- `announcements.html`, `announcements.css`, `announcements.js` — Dedicated **Neighborhood Announcements** broadcast board with KPI strip, pinned priority notices section, category/audience/pinned filters, live search, RBAC-gated admin composer (`+ Publish Announcement` with category, target block, effective/expiry dates, pin-to-top toggle, edit & delete), resident `Got It / Acknowledge` tracking, and automatic mirroring into `bizora_resident_notifications_v1`.
+- `index.html`, `resident-notifications.html` — Added **Full Board ↗** link inside the dashboard Announcements view and **Announcements** link inside the Resident Inbox header.
