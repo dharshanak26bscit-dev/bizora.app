@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2E70">
+  <title>BIZORA — Admin Communication History</title>
+  <link rel="icon" type="image/svg+xml" href="bizora-logo.svg">
+  <link rel="stylesheet" href="comm-history.css">
+</head>
+<body>
+  <header class="ch-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="BIZORA Dashboard">
+        <img src="bizora-logo.svg" alt="BIZORA Logo" class="brand-logo">
+        <div>
+          <span class="brand-name">BIZORA</span>
+          <span class="brand-sub">Comm History</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">&larr; Dashboard</a>
+        <a href="admin.html" class="btn btn-ghost">Admin Console</a>
+        <a href="messages.html" class="btn btn-ghost">Message Hub</a>
+        <button type="button" class="btn btn-teal btn-sm" id="exportTranscriptBtn">Export Log</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="chShell">
+    <!-- Left Request Archive List -->
+    <aside class="req-pane" aria-label="Requests with communication logs">
+      <div class="pane-top">
+        <h1>Communication Archive</h1>
+        <p class="pane-sub">Every prior admin response, resident reply, dispatch note &amp; ticket log.</p>
+        <input type="search" id="reqSearch" class="search-input" placeholder="Search ID, title, text..." autocomplete="off">
+      </div>
+      <div class="req-list" id="reqList"></div>
+    </aside>
+
+    <!-- Right History Stream -->
+    <section class="log-pane" aria-label="Conversation history for selected request">
+      <div class="log-head" id="logHead"></div>
+
+      <div class="filter-bar" id="channelFilters">
+        <button type="button" class="chip active" data-type="all">All Entries</button>
+        <button type="button" class="chip" data-type="admin">Admin Responses</button>
+        <button type="button" class="chip" data-type="resident">Resident Replies</button>
+        <button type="button" class="chip" data-type="internal">Internal Notes</button>
+        <button type="button" class="chip" data-type="dispatch">Team Dispatch</button>
+      </div>
+
+      <div class="log-stream" id="logStream" aria-live="polite"></div>
+
+      <!-- Log Response Form -->
+      <form class="log-composer" id="logForm">
+        <div class="comp-row">
+          <select id="logType" aria-label="Entry type">
+            <option value="admin">Official Admin Response</option>
+            <option value="internal">Internal Admin Note</option>
+            <option value="resident">Recorded Resident Call / Reply</option>
+            <option value="dispatch">Team Dispatch Update</option>
+          </select>
+          <select id="logChannel" aria-label="Communication channel">
+            <option value="Admin Portal">Admin Portal</option>
+            <option value="Message Hub">Message Hub</option>
+            <option value="Phone Call">Phone Call</option>
+            <option value="In-Person Desk">In-Person Desk</option>
+            <option value="Email / Notice">Email / Notice</option>
+          </select>
+          <input type="text" id="logAuthor" placeholder="Logged by..." value="Dharshana K.">
+        </div>
+        <div class="comp-send">
+          <textarea id="logText" rows="2" required placeholder="Record an administrator response or summarize a prior conversation for permanent ticket history..."></textarea>
+          <button type="submit" class="btn btn-primary send-btn">Save to History</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="comm-history.js"></script>
+</body>
+</html>

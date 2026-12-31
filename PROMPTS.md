@@ -142,3 +142,10 @@
 ### Outputs
 - `feedback.html`, `feedback.css`, `feedback.js` — Inclusive **Community Accessibility Feedback** portal with 1–5 star rating picker, accessibility area & type selectors (`Suggestion`, `Compliment`, `Concern`), anonymous posting option, live community rating score & distribution bars, upvoting, area filtering, and admin status tracking (`Under Review` / `Planned` / `Implemented`).
 - `index.html` — Added **Feedback** link in the sidebar pointing to `feedback.html`.
+
+## Prompt 21 — Admin Communication History
+> prompt21:admin communication history :maintain previous conversation and responses for every community requests
+
+### Outputs
+- `comm-history.html`, `comm-history.css`, `comm-history.js` — Centralized **Admin Communication History** archive aggregating every request's linked Message Hub threads, community comments, admin review notes, team dispatch instructions, and dedicated `commLog` entries into a single searchable transcript with channel/type filters, manual response logging (including phone/in-person notes), and `.txt` transcript export.
+- `index.html`, `admin.html` — Added **Comm History** links in the dashboard sidebar and Admin Console header.
