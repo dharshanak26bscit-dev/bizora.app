@@ -501,8 +501,32 @@
       </article>
     `).join("");
 
-    // Messages
-    document.getElementById("messagesList").innerHTML = state.messages.map((m) => `
+    // Messages (sync unread count from centralized messages hub if present)
+    let displayThreads = state.messages;
+    let totalUnread = 3;
+    try {
+      const rawThreads = localStorage.getItem("bizora_messages_v1");
+      if (rawThreads) {
+        const parsedThreads = JSON.parse(rawThreads);
+        if (Array.isArray(parsedThreads) && parsedThreads.length) {
+          totalUnread = parsedThreads.reduce((sum, t) => sum + (Number(t.unread) || 0), 0);
+          displayThreads = parsedThreads.map((t) => {
+            const last = t.messages?.[t.messages.length - 1];
+            return {
+              sender: `${t.name} (${t.roleLabel})`,
+              time: last?.time || "",
+              preview: last?.text || "Photo attachment"
+            };
+          });
+        }
+      }
+    } catch (_) {}
+    const msgBadge = document.getElementById("navMsgBadge");
+    if (msgBadge) {
+      msgBadge.textContent = totalUnread;
+      msgBadge.style.display = totalUnread ? "" : "none";
+    }
+    document.getElementById("messagesList").innerHTML = displayThreads.map((m) => `
       <article class="info-card">
         <h3>${escapeHtml(m.sender)}</h3>
         <p>${escapeHtml(m.preview)}</p>

@@ -36,3 +36,10 @@
 ### Outputs
 - `requests.html`, `requests.css`, `requests.js` — Dedicated All Community Requests explorer with live status summary pills, real-time search, multi-facet filters (Status, Category, Priority, Sort order), Table vs Card Grid layout toggle, inline RBAC-aware status dropdowns (`Pending` / `In Progress` / `Completed`), and request detail modal with attached photo gallery.
 - `index.html`, `styles.css`, `app.js` — Upgraded dashboard All Requests tab with Category & Priority dropdown filters, inline status selector dropdowns, and direct link to `requests.html`.
+
+## Prompt 6 — Centralized Messaging Hub
+> prompt 6: create a centralized messaging section connecting residentsand administrators.
+
+### Outputs
+- `messages.html`, `messages.css`, `messages.js` — Dedicated centralized messaging hub with searchable conversation list (`All` / `Direct` / `Groups` / `Unread`), New Conversation modal (optional linked ticket ID), distinct Resident vs Administrator chat bubbles, role-aware quick reply chips, compressed photo attachments, and mobile-responsive thread/chat view persisted in `localStorage`.
+- `index.html`, `app.js` — Synced live unread count badge and recent threads from `bizora_messages_v1` with direct link to `messages.html`.
